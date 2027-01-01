@@ -1,0 +1,30 @@
+--- a/Gameplay/Magic/Components/InExtremo/InExtremoPropComponent.as
++++ b/Gameplay/Magic/Components/InExtremo/InExtremoPropComponent.as
+@@ -100,10 +100,13 @@
+     UFUNCTION(BlueprintCallable)
+     void OnPerformaceCompleted()
+     {
+-        auto saveKey = m_SaveKeyPrefix.ToString().Append(GetOwner().Tags[0].ToString());
+         if(GetOwner().GetLocalRole() == ENetRole::ROLE_Authority)
+         {
+-            AG1RGameState::SaveWorldFloatData(GetWorld(), FName(saveKey), 1);
++            if(!GetOwner().Tags.IsEmpty())
++            {
++                auto saveKey = m_SaveKeyPrefix.ToString().Append(GetOwner().Tags[0].ToString());
++                AG1RGameState::SaveWorldFloatData(GetWorld(), FName(saveKey), 1);
++            }
+             if(m_GlobalEventName != NAME_None)
+                 UWorldPointManager::Get().CallGlobalEvent(m_GlobalEventName);
+             GetOwner().SetActorHiddenInGame(true);
+@@ -128,9 +131,9 @@
+ 
+     void ResetAll()
+     {
+-        auto saveKey = m_SaveKeyPrefix.ToString().Append(GetOwner().Tags[0].ToString());
+-        if(GetOwner().GetLocalRole() == ENetRole::ROLE_Authority)
++        if(!GetOwner().Tags.IsEmpty() && GetOwner().GetLocalRole() == ENetRole::ROLE_Authority)
+         {
++            auto saveKey = m_SaveKeyPrefix.ToString().Append(GetOwner().Tags[0].ToString());
+             AG1RGameState::SaveWorldFloatData(GetWorld(), FName(saveKey), 0);
+         }
+ 

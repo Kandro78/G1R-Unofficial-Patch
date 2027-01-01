@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_KDF_DAMAROK.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_KDF_DAMAROK.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return (AGothicCharacterState::FindByUniqueName(n"OC_KDF_DAMAROK_401") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_KDF_DAMAROK_401").IsEveryoneOfThisKindDead()) || (!IsCharacterInWorld(AGothicCharacterState::FindByUniqueName(n"OC_KDF_DAMAROK_401")));
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_DAMAROK_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_DAMAROK_Teacher) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_DAMAROK_Healing)) && ((AGothicCharacterState::FindByUniqueName(n"OC_KDF_DAMAROK_401") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_KDF_DAMAROK_401").IsEveryoneOfThisKindDead()) || (!IsCharacterInWorld(AGothicCharacterState::FindByUniqueName(n"OC_KDF_DAMAROK_401"))));
+             }
+             
+             UFUNCTION(BlueprintOverride)

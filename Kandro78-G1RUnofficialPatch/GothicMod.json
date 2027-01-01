@@ -1,0 +1,18 @@
+{
+	"name": "Kandro78-G1RUnofficialPatch",
+	"title": "G1R Unofficial Patch",
+	"author": "Kandro78",
+	"projectWebsiteURL": "",
+	"description": "Fixes quest and dialogue bugs of Gothic 1 Remake and repairs saves they already broke: Cord's training price, the guard rank-up (diggers, Kirgo's ambush), Snipes' deal, Stone after his escort, the swampweed quests, Y'Berion's focus, Lee's bridge talk, Thorus's bandit camp quest, Milten in chapter 3, the convoy quest, the razor plate skill, frozen arena and training duels, Stone's and Darrion's key sketch, Gor Na Dun's duel, Raven's swampweed delivery, Quentin's death, Gomez in chapter 5 and over 30 more dialogue gates. Asks for the difficulty when a save has lost it, so traders restock again.",
+	"modVersion": "1.0.39",
+	"metadata":
+	{
+		"SteamWorkshopID": "3833295241"
+	},
+	"scriptPreprocessorDefines": [],
+	"tags": [
+		"Enhancement"
+	],
+	"loadOrder": "Normal",
+	"dependencies": []
+}

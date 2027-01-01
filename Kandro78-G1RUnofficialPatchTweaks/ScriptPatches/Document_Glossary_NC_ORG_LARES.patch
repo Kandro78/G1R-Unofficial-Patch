@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_LARES.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_LARES.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_ORG_LARES_801") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_LARES_801").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_LARES_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_LARES_Teacher)) && AGothicCharacterState::FindByUniqueName(n"NC_ORG_LARES_801") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_LARES_801").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

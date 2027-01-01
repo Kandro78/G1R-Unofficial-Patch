@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_SLD_HAENNO.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_SLD_HAENNO.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_SLD_HAENNO_741") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_SLD_HAENNO_741").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_SLD_HAENNO_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_SLD_HAENNO_CraftBows)) && AGothicCharacterState::FindByUniqueName(n"NC_SLD_HAENNO_741") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_SLD_HAENNO_741").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

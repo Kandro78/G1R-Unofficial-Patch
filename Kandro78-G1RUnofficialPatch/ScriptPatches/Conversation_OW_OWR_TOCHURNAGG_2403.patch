@@ -1,0 +1,10 @@
+--- a/Story/G1R/Conversation/Conversation_OW_OWR_TOCHURNAGG_2403.as
++++ b/Story/G1R/Conversation/Conversation_OW_OWR_TOCHURNAGG_2403.as
+@@ -566,6 +566,7 @@
+                 RequestCameraSnapToInteractionSpot(FInteractionSpotHandle(n"FP_OTOWN_TEMPLE_ENTRANCE2"));
+                 DC(int64(0x95d01d95936fec60), EConversationDebugInfo::Done);
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH5_ACCESSSLEEPERTEMPLE, Document::UDocumentSegment_CH5_ACCESSSLEEPERTEMPLE_StealthCompleted);
++                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_OW_OWR_TOCHURNAGG, Document::UDocumentSegment_Glossary_OW_OWR_TOCHURNAGG_Fury);
+                 DC(int64(0xf8212cf01d0616ee), EConversationDebugInfo::Executing);
+                 // I told Ur-Nazkrog the morra was trouble. But no, she ...
+                 ToChurnagg.AI.Say(LocText("TEXT_WIP_UGKWYUI_20240719_163128_491"), ForceCameraPreset = n"INDIVIDUAL MEDIUM ORC").RunDetached();

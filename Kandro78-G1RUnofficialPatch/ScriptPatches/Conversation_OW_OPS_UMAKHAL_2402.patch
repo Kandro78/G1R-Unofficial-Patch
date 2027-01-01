@@ -1,0 +1,30 @@
+--- a/Story/G1R/Conversation/Conversation_OW_OPS_UMAKHAL_2402.as
++++ b/Story/G1R/Conversation/Conversation_OW_OPS_UMAKHAL_2402.as
+@@ -342,6 +342,9 @@
+                 if (G1R.HeroInsideThroneRoom != 0)
+                     return false;
+                 
++                if (Quest::ORCENCLAVE_ACCESSSLEEPERTEMPLE != nullptr && Quest::ORCENCLAVE_ACCESSSLEEPERTEMPLE.HasSucceeded())
++                    return false;
++                
+                 return true;
+             }
+             
+@@ -550,6 +553,8 @@
+             default Caption = LocText("TEXT_WIP_CHKWYUI_20240711_173545");
+             default PriorityRank = 3;
+             
++            default Rules.HideIfKnows(UChoiceUmakhal102625);
++            
+             UFUNCTION(BlueprintOverride)
+             bool IsVisible() const
+             {
+@@ -589,6 +594,8 @@
+             default DebugId = int64(0x107e5d28efd1a780);
+             default Caption = LocText("TEXT_WIP_CHKWYUI_20240711_173736");
+             default PriorityRank = 3;
++            
++            default Rules.HideIfKnows(UChoiceUmakhal102625);
+             
+             UFUNCTION(BlueprintOverride)
+             bool IsVisible() const

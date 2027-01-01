@@ -1,0 +1,11 @@
+--- a/AI/Relationship/PersonalRelationshipModifiers_UniqueNames.as
++++ b/AI/Relationship/PersonalRelationshipModifiers_UniqueNames.as
+@@ -317,7 +317,7 @@
+     UFUNCTION(BlueprintOverride)
+     bool IsApplicableFor(const AGothicCharacterState Me, const AGothicCharacterState Other) const
+     {
+-        if (Other.CharacterUniqueName != n"OC_KDF_Milten")
++        if (Me.CharacterUniqueName != n"OC_KDF_Milten")
+             return false;
+ 
+         return true;

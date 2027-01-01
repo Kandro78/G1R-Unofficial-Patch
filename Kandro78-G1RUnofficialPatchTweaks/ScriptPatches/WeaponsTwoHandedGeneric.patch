@@ -1,0 +1,10 @@
+--- a/Items/GenericItems/WeaponsTwoHandedGeneric.as
++++ b/Items/GenericItems/WeaponsTwoHandedGeneric.as
+@@ -790,7 +790,6 @@
+     default m_ItemVisual = n"Blueprint'/Game/Items/Weapon/2Handed/BP_ItMw_2H_Sword_Uriziel_01_Visual.BP_ItMw_2H_Sword_Uriziel_01_Visual_C'";
+     default m_ItemVisualWorld = n"Blueprint'/Game/Items/Weapon/2Handed/BP_ItMw_2H_Sword_Uriziel_01_World.BP_ItMw_2H_Sword_Uriziel_01_World_C'";
+     default m_Icon = "/Game/UI/Textures/ItemIcons/T_ItemIcon_ItMw_2H_Sword_Uriziel_01.T_ItemIcon_ItMw_2H_Sword_Uriziel_01";
+-    default m_Description = "ItMw_2H_Sword_Uriziel_01_description";
+     default m_CanBeSpawned = true;
+     default SetItemType(GameplayTag::Item_Weapon_Sword_TwoHand);
+     default AddItemSpec(GameplayTag::Item_Property_NonDroppable);

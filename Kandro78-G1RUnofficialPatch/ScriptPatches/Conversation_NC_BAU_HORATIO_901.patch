@@ -1,0 +1,15 @@
+--- a/Story/G1R/Conversation/Conversation_NC_BAU_HORATIO_901.as
++++ b/Story/G1R/Conversation/Conversation_NC_BAU_HORATIO_901.as
+@@ -576,10 +576,10 @@
+                     DB(int64(0xf79434341a6aad89), Horatio != nullptr && !Horatio.HasStoryEventInMemoryFromToday(n"GivenWater_Daily", Hero));
+                 }
+                 
+-                if (G1R.Lefty_WorkDay.IsValid() && G1R.Lefty_WorkDay.IsToday() && Quest::NewCamp_NCCHAPTER1_CARRYWATER != nullptr && Quest::NewCamp_NCCHAPTER1_CARRYWATER.HasSucceeded() && Hero != nullptr && Hero.HasItem(UItFo_Potion_Water_01, 1, 0) && Horatio != nullptr && !Horatio.HasStoryEventInMemoryFromToday(n"GivenWater_Daily", Hero))
++                if (G1R.Lefty_WorkDay.IsValid() && G1R.Lefty_WorkDay.IsToday() && Quest::NewCamp_NCCHAPTER1_CARRYWATER_CARRYWATER_OBJ_DISTRIBUTE != nullptr && Quest::NewCamp_NCCHAPTER1_CARRYWATER_CARRYWATER_OBJ_DISTRIBUTE.IsRunning() && Hero != nullptr && Hero.HasItem(UItFo_Potion_Water_01, 1, 0) && Horatio != nullptr && !Horatio.HasStoryEventInMemoryFromToday(n"GivenWater_Daily", Hero))
+                     return true;
+                 
+-                if (G1R.Lefty_WorkDay.IsValid() && G1R.Lefty_WorkDay.IsToday() && Quest::NewCamp_NCCHAPTER1_CARRYWATER != nullptr && Quest::NewCamp_NCCHAPTER1_CARRYWATER.IsRunning() && Horatio != nullptr && !Horatio.HasStoryEventInMemoryFromToday(n"GivenWater_Daily", Hero))
++                if (G1R.Lefty_WorkDay.IsValid() && G1R.Lefty_WorkDay.IsToday() && Quest::NewCamp_NCCHAPTER1_CARRYWATER_CARRYWATER_OBJ_DISTRIBUTE != nullptr && Quest::NewCamp_NCCHAPTER1_CARRYWATER_CARRYWATER_OBJ_DISTRIBUTE.IsRunning() && Horatio != nullptr && !Horatio.HasStoryEventInMemoryFromToday(n"GivenWater_Daily", Hero))
+                     return true;
+                 
+                 return false;

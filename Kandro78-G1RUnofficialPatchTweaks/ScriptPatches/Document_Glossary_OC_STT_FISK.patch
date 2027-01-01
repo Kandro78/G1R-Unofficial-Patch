@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_STT_FISK.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_STT_FISK.as
+@@ -64,7 +64,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_STT_FISK_311") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_STT_FISK_311").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_STT_FISK_Introduction_Trader) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_STT_FISK_FiskNewDealerCompleted) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_STT_FISK_FiskNewDealer) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_STT_FISK_Armor)) && AGothicCharacterState::FindByUniqueName(n"OC_STT_FISK_311") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_STT_FISK_311").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

@@ -1,0 +1,11 @@
+--- a/AI/AIAgent/Human/Config/OC_VLK_Mud_574/CharacterDefinition_OC_VLK_Mud_574.as
++++ b/AI/AIAgent/Human/Config/OC_VLK_Mud_574/CharacterDefinition_OC_VLK_Mud_574.as
+@@ -24,7 +24,7 @@
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Energy",0);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Ice",0);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Wind",0);
+-    default m_AbilitiesEffect = UGE_Human_ReducedDefeatedTime::StaticClass();
++    default m_AbilitiesEffect = UGE_Human::StaticClass();
+     default AddToInventory(UItMw_1H_Mace_Club_01::StaticClass(), 1, EInventoryTypes::MeleeSlot); 
+     default AddToInventory(UItMi_Orenugget::StaticClass(), 5, EInventoryTypes::Pouch); 
+     default AddToInventory(UItFo_Potion_Water_01::StaticClass(), 1, EInventoryTypes::MainContainer); 

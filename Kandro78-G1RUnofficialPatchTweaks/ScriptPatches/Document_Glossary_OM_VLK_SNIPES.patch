@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OM_VLK_SNIPES.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OM_VLK_SNIPES.as
+@@ -23,7 +23,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OM_VLK_SNIPES_584") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_VLK_SNIPES_584").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_VLK_SNIPES_Introduction)) && AGothicCharacterState::FindByUniqueName(n"OM_VLK_SNIPES_584") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_VLK_SNIPES_584").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

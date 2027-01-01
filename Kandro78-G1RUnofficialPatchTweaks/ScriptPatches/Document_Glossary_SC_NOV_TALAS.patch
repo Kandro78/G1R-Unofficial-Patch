@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_SC_NOV_TALAS.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_SC_NOV_TALAS.as
+@@ -71,7 +71,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"SC_NOV_TALAS_1300") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_NOV_TALAS_1300").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_TALAS_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_TALAS_Help) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_TALAS_Ignore) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_TALAS_Camp) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_TALAS_OrcGraveyard)) && AGothicCharacterState::FindByUniqueName(n"SC_NOV_TALAS_1300") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_NOV_TALAS_1300").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

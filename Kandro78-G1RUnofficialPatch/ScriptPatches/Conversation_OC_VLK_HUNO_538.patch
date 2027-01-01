@@ -1,0 +1,15 @@
+--- a/Story/G1R/Conversation/Conversation_OC_VLK_HUNO_538.as
++++ b/Story/G1R/Conversation/Conversation_OC_VLK_HUNO_538.as
+@@ -1128,6 +1128,12 @@
+                 DC(int64(0x3d41c45fd116de68), EConversationDebugInfo::Executing);
+                 // Yeah, let me see ... Hmm, a key. Pretty complex too. ...
+                 Huno.AI.Say(LocText("TEXT_WIP_QVABRVD_20241212_103047"));
++                if (Hero != nullptr && !Hero.HasItem(UItMs_StoneSketch, 1, 0))
++                {
++                    if (!Huno.HasItem(UItMs_StoneSketch, 1, 0))
++                        Huno.AddItemToInventory(UItMs_StoneSketch, 1);
++                    Huno.AI.GiveItemTo(Hero, UItMs_StoneSketch, 1);
++                }
+                 DC(int64(0x3d41c45fd116de68), EConversationDebugInfo::Done);
+                 Subdialog(
+                     UTopic_Huno_122792,

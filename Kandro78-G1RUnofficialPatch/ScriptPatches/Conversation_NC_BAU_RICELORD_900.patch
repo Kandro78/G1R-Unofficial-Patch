@@ -1,0 +1,18 @@
+--- a/Story/G1R/Conversation/Conversation_NC_BAU_RICELORD_900.as
++++ b/Story/G1R/Conversation/Conversation_NC_BAU_RICELORD_900.as
+@@ -460,6 +460,7 @@
+                 DC(int64(0x7858bf075764a0e1), EConversationDebugInfo::Done);
+                 DC(int64(0x56a4a1bf169aa8f7), EConversationDebugInfo::Executing);
+                 G1R.SilasGuilty = 1;
++                G1R.RemoveSilas();
+                 DC(int64(0x56a4a1bf169aa8f7), EConversationDebugInfo::Done);
+             }
+         }
+@@ -539,6 +540,7 @@
+                 DC(int64(0x7858bf075764a0df), EConversationDebugInfo::Done);
+                 DC(int64(0x56a4a1bf169aa8f9), EConversationDebugInfo::Executing);
+                 G1R.SilasGuilty = 1;
++                G1R.RemoveSilas();
+                 DC(int64(0x56a4a1bf169aa8f9), EConversationDebugInfo::Done);
+             }
+         }

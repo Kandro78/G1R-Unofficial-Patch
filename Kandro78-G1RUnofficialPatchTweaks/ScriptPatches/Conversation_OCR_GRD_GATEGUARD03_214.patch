@@ -1,0 +1,10 @@
+--- a/Story/G1R/Conversation/Conversation_OCR_GRD_GATEGUARD03_214.as
++++ b/Story/G1R/Conversation/Conversation_OCR_GRD_GATEGUARD03_214.as
+@@ -84,6 +84,7 @@
+             default DebugId = int64(0xbb964de693693d17);
+             default Caption = FText::FromString("[Forced Conversation]");;
+             default PriorityRank = -1;
++            default ForceSettings.RangeType = EConversationForceRangeType::FarRange;
+             
+             default Rules.RequireCharacterHasNotListenedTo(n"HERO", LocText("GRD_214_TORWACHE_NODUSTY_INFO_07_01"), int64(0xbb964de693693d17));
+             

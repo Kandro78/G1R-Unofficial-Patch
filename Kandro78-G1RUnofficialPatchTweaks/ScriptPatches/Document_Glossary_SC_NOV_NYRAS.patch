@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_SC_NOV_NYRAS.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_SC_NOV_NYRAS.as
+@@ -83,7 +83,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"SC_NOV_NYRAS_1303") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_NOV_NYRAS_1303").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_NYRAS_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_NYRAS_Entrance) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_NYRAS_Fanatic) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_NYRAS_Crazy) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_NYRAS_Forgive) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_NYRAS_CampDivided)) && AGothicCharacterState::FindByUniqueName(n"SC_NOV_NYRAS_1303") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_NOV_NYRAS_1303").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

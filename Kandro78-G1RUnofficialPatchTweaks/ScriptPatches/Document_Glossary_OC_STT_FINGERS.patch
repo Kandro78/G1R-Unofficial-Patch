@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_STT_FINGERS.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_STT_FINGERS.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_STT_FINGERS_331") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_STT_FINGERS_331").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_STT_FINGERS_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_STT_FINGERS_Teacher)) && AGothicCharacterState::FindByUniqueName(n"OC_STT_FINGERS_331") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_STT_FINGERS_331").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

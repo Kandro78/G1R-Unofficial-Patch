@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_UL_STT_CAVALORN.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_UL_STT_CAVALORN.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"UL_STT_CAVALORN_336") != nullptr && AGothicCharacterState::FindByUniqueName(n"UL_STT_CAVALORN_336").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_STT_CAVALORN_Introduction_Trader) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_STT_CAVALORN_Teacher2) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_STT_CAVALORN_Bestiary)) && AGothicCharacterState::FindByUniqueName(n"UL_STT_CAVALORN_336") != nullptr && AGothicCharacterState::FindByUniqueName(n"UL_STT_CAVALORN_336").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

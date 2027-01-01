@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_SC_NOV_VIRAN.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_SC_NOV_VIRAN.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"SC_NOV_VIRAN_1302") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_NOV_VIRAN_1302").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_VIRAN_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_VIRAN_CampDivided) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_VIRAN_ReturnToSC)) && AGothicCharacterState::FindByUniqueName(n"SC_NOV_VIRAN_1302") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_NOV_VIRAN_1302").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

@@ -1,0 +1,15 @@
+--- a/Story/G1R/Conversation/Conversation_SC_GUR_YBERION_1200.as
++++ b/Story/G1R/Conversation/Conversation_SC_GUR_YBERION_1200.as
+@@ -690,10 +690,10 @@
+                 DC(int64(0x9c7ad88e45e2dc05), EConversationDebugInfo::Done);
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH2_FOCUS, Document::UDocumentSegment_CH2_FOCUS_Completed);
+                 DC(int64(0x40993ccb42646e64), EConversationDebugInfo::Executing);
+-                Hero.AI.GiveItemToLook(YBerion, UItMs_Focus_01, 1);
++                Hero.AI.GiveItemTo(YBerion, UItMs_Focus_01, 1);
+                 DC(int64(0x40993ccb42646e64), EConversationDebugInfo::Done);
+                 DC(int64(0x1b60bfc8f3121a23), EConversationDebugInfo::Executing);
+-                Hero.RemoveItemFromInventory(UItMs_Focus_01, 1, 0);
++                YBerion.RemoveItemFromInventory(UItMs_Focus_01, 1, 0);
+                 DC(int64(0x1b60bfc8f3121a23), EConversationDebugInfo::Done);
+                 DC(int64(0x9c7ad88e45e2dc06), EConversationDebugInfo::Executing);
+                 // I knew it. By the Sleeper, I knew it. How did you do it?

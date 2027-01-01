@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_UL_ORG_JACKO.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_UL_ORG_JACKO.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"UL_ORG_JACKO_862") != nullptr && AGothicCharacterState::FindByUniqueName(n"UL_ORG_JACKO_862").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_ORG_JACKO_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_ORG_JACKO_Realocated) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_ORG_JACKO_Beated)) && AGothicCharacterState::FindByUniqueName(n"UL_ORG_JACKO_862") != nullptr && AGothicCharacterState::FindByUniqueName(n"UL_ORG_JACKO_862").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

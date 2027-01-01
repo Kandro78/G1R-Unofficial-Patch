@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OM_STT_SANTINO.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OM_STT_SANTINO.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OM_STT_SANTINO_335") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_STT_SANTINO_335").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_STT_SANTINO_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_STT_SANTINO_OldCamp) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_STT_SANTINO_SecretPassage)) && AGothicCharacterState::FindByUniqueName(n"OM_STT_SANTINO_335") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_STT_SANTINO_335").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

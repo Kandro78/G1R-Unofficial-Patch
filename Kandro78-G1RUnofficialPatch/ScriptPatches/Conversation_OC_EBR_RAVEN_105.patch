@@ -1,0 +1,12 @@
+--- a/Story/G1R/Conversation/Conversation_OC_EBR_RAVEN_105.as
++++ b/Story/G1R/Conversation/Conversation_OC_EBR_RAVEN_105.as
+@@ -1228,6 +1228,9 @@
+                     DB(int64(0xd024b889f23851d3), G1R.Thorus_Permission_Interior == 0);
+                 }
+                 
++                if (Quest::SwampCamp_SCCHAPTER2_KRAUTBOTE != nullptr && Quest::SwampCamp_SCCHAPTER2_KRAUTBOTE.IsRunning())
++                    return false;
++                
+                 return G1R.Thorus_Permission_Interior == 0;
+             }
+             

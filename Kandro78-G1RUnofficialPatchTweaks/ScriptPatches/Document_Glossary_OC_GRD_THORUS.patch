@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_GRD_THORUS.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_GRD_THORUS.as
+@@ -75,7 +75,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_GRD_THORUS_200") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_GRD_THORUS_200").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_GRD_THORUS_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_GRD_THORUS_RankUpGuard) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_GRD_THORUS_Teacher) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_GRD_THORUS_Teacher2) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_GRD_THORUS_FireMages)) && AGothicCharacterState::FindByUniqueName(n"OC_GRD_THORUS_200") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_GRD_THORUS_200").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

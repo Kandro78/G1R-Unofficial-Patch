@@ -1,0 +1,11 @@
+--- a/Story/G1R/Conversation/Conversation_OCR_GRD_BLOODWYN_233.as
++++ b/Story/G1R/Conversation/Conversation_OCR_GRD_BLOODWYN_233.as
+@@ -1121,7 +1121,7 @@
+                     DB(int64(0xa5b93196174e85c3), Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_Guard));
+                 }
+                 
+-                return Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_Guard);
++                return G1R.FireMagesDead == 0 && Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_Guard);
+             }
+             
+             UFUNCTION(BlueprintOverride)

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_UL_NON_GILBERT.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_UL_NON_GILBERT.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"UL_NON_GILBERT_1500") != nullptr && AGothicCharacterState::FindByUniqueName(n"UL_NON_GILBERT_1500").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_NON_GILBERT_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_NON_GILBERT_ExtraInfo)) && AGothicCharacterState::FindByUniqueName(n"UL_NON_GILBERT_1500") != nullptr && AGothicCharacterState::FindByUniqueName(n"UL_NON_GILBERT_1500").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

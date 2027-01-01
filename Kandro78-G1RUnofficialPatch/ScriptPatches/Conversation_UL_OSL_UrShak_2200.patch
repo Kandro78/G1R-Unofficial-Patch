@@ -1,0 +1,20 @@
+--- a/Story/G1R/Conversation/Conversation_UL_OSL_UrShak_2200.as
++++ b/Story/G1R/Conversation/Conversation_UL_OSL_UrShak_2200.as
+@@ -1016,6 +1016,8 @@
+             default PriorityRank = 0;
+             default bIsSubTopic = true;
+             
++            default Rules.HideIfKnows(UChoiceOrcshamanUlumuluFm);
++            
+             UFUNCTION(BlueprintOverride)
+             void Act()
+             {
+@@ -1045,6 +1047,8 @@
+             default Caption = LocText("INFO_ORCSHAMAN_ULUMULU_15_08");
+             default PriorityRank = 0;
+             default bIsSubTopic = true;
++            
++            default Rules.HideIfKnows(UChoiceOrcshamanUlumuluVm);
+             
+             UFUNCTION(BlueprintOverride)
+             void Act()

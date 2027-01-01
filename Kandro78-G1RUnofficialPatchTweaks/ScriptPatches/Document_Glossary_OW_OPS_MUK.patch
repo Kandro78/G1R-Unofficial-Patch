@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OW_OPS_MUK.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OW_OPS_MUK.as
+@@ -59,7 +59,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OW_OPS_MUK_2404") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OPS_MUK_2404").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OPS_MUK_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OPS_MUK_Alone) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OPS_MUK_Food) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OPS_MUK_SecretPath)) && AGothicCharacterState::FindByUniqueName(n"OW_OPS_MUK_2404") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OPS_MUK_2404").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

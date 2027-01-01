@@ -1,0 +1,12 @@
+--- a/Story/G1R/Conversation/Conversation_OM_STT_IAN_301.as
++++ b/Story/G1R/Conversation/Conversation_OM_STT_IAN_301.as
+@@ -816,6 +816,9 @@
+                     return false;
+                 
+                 if (Hero != nullptr && !Hero.HasItem(UItAt_Crawlerqueen, 1, 0))
++                    return false;
++                
++                if (G1R != nullptr && G1R.HasReachedChapter(3))
+                     return false;
+                 
+                 return true;

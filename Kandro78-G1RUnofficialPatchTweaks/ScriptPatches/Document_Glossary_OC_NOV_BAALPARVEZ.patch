@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_NOV_BAALPARVEZ.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_NOV_BAALPARVEZ.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_NOV_BAALPARVEZ_1330") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_NOV_BAALPARVEZ_1330").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_NOV_BAALPARVEZ_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_NOV_BAALPARVEZ_Guide)) && AGothicCharacterState::FindByUniqueName(n"OC_NOV_BAALPARVEZ_1330") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_NOV_BAALPARVEZ_1330").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

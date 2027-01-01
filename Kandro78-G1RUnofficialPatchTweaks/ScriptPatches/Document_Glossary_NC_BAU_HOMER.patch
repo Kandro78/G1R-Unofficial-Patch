@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_BAU_HOMER.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_BAU_HOMER.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_BAU_HOMER_935") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_BAU_HOMER_935").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_HOMER_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_HOMER_Teacher) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_HOMER_DAM)) && AGothicCharacterState::FindByUniqueName(n"NC_BAU_HOMER_935") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_BAU_HOMER_935").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

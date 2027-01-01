@@ -1,0 +1,19 @@
+--- a/Story/G1R/Conversation/Conversation_BC_BAN_QUENTIN_858.as
++++ b/Story/G1R/Conversation/Conversation_BC_BAN_QUENTIN_858.as
+@@ -793,7 +793,7 @@
+                     DB(int64(0x6b50f48009bbe7d0), Hero != nullptr && Hero.HasListenedTo(LocText("TEXT_WIP_YRWYRII_20250110_152452")));
+                 }
+                 
+-                if (Hero != nullptr && Hero.HasListenedTo(LocText("TEXT_WIP_BSWYRII_20250113_145010")))
++                if (Hero != nullptr && Hero.HasListenedTo(LocText("TEXT_WIP_AKGBIDI_20250130_004332")))
+                     return true;
+                 
+                 if (Hero != nullptr && Hero.HasListenedTo(LocText("TEXT_WIP_YRWYRII_20250110_152452")))
+@@ -868,6 +868,7 @@
+                 DC(int64(0x6b50f48009bbe7d4), EConversationDebugInfo::Executing);
+                 // So, yeah, I'm sure there are good mages out there, but ...
+                 Quentin.AI.Say(LocText("TEXT_WIP_BSWYRII_20250113_135351"));
++                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_BC_BAN_QUENTIN, Document::UDocumentSegment_Glossary_BC_BAN_QUENTIN_HateMagesExplanation);
+                 DC(int64(0x6b50f48009bbe7d4), EConversationDebugInfo::Done);
+                 DC(int64(0x6b50f48009bbe7d5), EConversationDebugInfo::Executing);
+                 // Turned out I wasn't the only New Camper who saw it that ...

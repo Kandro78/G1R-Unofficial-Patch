@@ -1,0 +1,10 @@
+--- a/Story/G1R/Conversation/Conversation_OC_VLK_MUD_574.as
++++ b/Story/G1R/Conversation/Conversation_OC_VLK_MUD_574.as
+@@ -417,6 +417,7 @@
+                 DC(int64(0x52c02bfb6d884f33), EConversationDebugInfo::Done);
+                 DC(int64(0x39763e5993f3920), EConversationDebugInfo::Executing);
+                 G1R.Mud_Stay_Kalomists = FInGameTime::Now();
++                G1R.Mud_OrcGraveyard = 0;
+                 DC(int64(0x39763e5993f3920), EConversationDebugInfo::Done);
+                 DC(int64(0x566cfb772b1bc3a4), EConversationDebugInfo::Executing);
+                 Mud.LeavePartyOf(Hero);

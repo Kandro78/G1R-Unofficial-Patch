@@ -1,0 +1,20 @@
+--- a/Story/G1R/Conversation/Conversation_SC_TPL_GORNADUN_1411.as
++++ b/Story/G1R/Conversation/Conversation_SC_TPL_GORNADUN_1411.as
+@@ -91,8 +91,6 @@
+             default Caption = FText::FromString("[Forced Conversation]");;
+             default PriorityRank = -1;
+             default ForceSettings.ApproachBy = EConversationForceWalk::None;
+-            
+-            default Rules.HideIfKnows(UGorNaDun_89021);
+             
+             default Rules.RequireCharacterHasListenedTo(n"HERO", LocText("TEXT_WIP_EJJNSVE_20240403_155038"), int64(0x1170e0da2e357309));
+             
+@@ -151,7 +149,7 @@
+                     DB(int64(0x7336f5aad0cb3391), Hero != nullptr && Hero.HasRecentlyDefeated(GorNaDun));
+                 }
+                 
+-                return Hero != nullptr && Hero.HasRecentlyDefeated(GorNaDun);
++                return G1R.Templar_Duel == 1 && Hero != nullptr && Hero.HasRecentlyDefeated(GorNaDun);
+             }
+             
+             UFUNCTION(BlueprintOverride)

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_VLK_MUD.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_VLK_MUD.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_VLK_MUD_574") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_VLK_MUD_574").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_VLK_MUD_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_VLK_MUD_Annoying) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_VLK_MUD_Beated)) && AGothicCharacterState::FindByUniqueName(n"OC_VLK_MUD_574") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_VLK_MUD_574").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

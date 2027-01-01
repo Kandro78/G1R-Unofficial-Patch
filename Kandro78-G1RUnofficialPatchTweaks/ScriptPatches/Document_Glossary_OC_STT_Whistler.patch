@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_STT_Whistler.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_STT_Whistler.as
+@@ -52,7 +52,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_STT_WHISTLER_309") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_STT_WHISTLER_309").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_STT_Whistler_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_STT_Whistler_Quest) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_STT_Whistler_AfterQuest)) && AGothicCharacterState::FindByUniqueName(n"OC_STT_WHISTLER_309") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_STT_WHISTLER_309").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

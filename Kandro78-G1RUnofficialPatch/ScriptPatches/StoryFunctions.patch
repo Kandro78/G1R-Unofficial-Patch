@@ -1,0 +1,62 @@
+--- a/Story/Support/G1R/StoryFunctions.as
++++ b/Story/Support/G1R/StoryFunctions.as
+@@ -289,7 +289,7 @@
+     if(IsValid(FCharacterUniqueName(n"OM_VLK_Digger36_1051N").NPCState))
+         FCharacterUniqueName(n"OM_VLK_Digger36_1051N").NPCState.TeleportToWaypointAndExchangeDailyRoutineToClass(UDailyRoutine_OM_VLK_Digger36_1051N_Rest, n"FP_OM_REST_01");
+     if(IsValid(FCharacterUniqueName(n"OM_VLK_Digger37_1052N").NPCState))
+-        FCharacterUniqueName(n"OM_VLK_Digger37_1052N").NPCState.TeleportToWaypointAndExchangeDailyRoutineToClass(UDailyRoutine_OM_VLK_Digger36_1051N_Rest, n"FP_OM_REST_03");
++        FCharacterUniqueName(n"OM_VLK_Digger37_1052N").NPCState.TeleportToWaypointAndExchangeDailyRoutineToClass(UDailyRoutine_OM_VLK_Digger37_1052N_Rest, n"FP_OM_REST_03");
+     if(IsValid(FCharacterUniqueName(n"SC_TPL_GorNaDrak_1439").NPCState))
+         FCharacterUniqueName(n"SC_TPL_GorNaDrak_1439").NPCState.TeleportToWaypointAndExchangeDailyRoutineToClass(UDailyRoutine_SC_TPL_GorNaDrak_1439_Rest, n"FP_OM_SMALLTALK_02");
+     if(IsValid(FCharacterUniqueName(n"SC_TPL_Templar23_1440").NPCState))
+@@ -887,6 +887,8 @@
+         FCharacterUniqueName(n"OM_GRD_Guard12_277").NPCState.RemoveFromWorld();
+     if(IsValid(FCharacterUniqueName(n"OM_GRD_Ulbert_271").NPCState))
+         FCharacterUniqueName(n"OM_GRD_Ulbert_271").NPCState.RemoveFromWorld();
++    if(G1R::Quest::OldMine_OMCHAPTER2_STORAGESHED != nullptr && G1R::Quest::OldMine_OMCHAPTER2_STORAGESHED.IsRunning())
++        G1R::Quest::OldMine_OMCHAPTER2_STORAGESHED.FailQuest();
+     if(IsValid(FCharacterUniqueName(n"OM_SC_TPL_Templar03_1436").NPCState))
+         FCharacterUniqueName(n"OM_SC_TPL_Templar03_1436").NPCState.RemoveFromWorld();
+     if(IsValid(FCharacterUniqueName(n"OM_SC_TPL_Templar04_1437").NPCState))
+@@ -951,8 +953,10 @@
+         FCharacterUniqueName(n"OM_VLK_Snipes_584").NPCState.RemoveFromWorld();
+ 
+     G1R::Quest::SwampCamp_SCCHAPTER2_GREAT_INVOCATION_GREAT_INVOCATION_OBJ_PARTICIPATE.SucceedQuest();
+-    G1R::Quest::SwampCamp_SCCHAPTER1_DRUGMONOPOL.FailQuest();
+-    G1R::Quest::SwampCamp_SCCHAPTER2_KRAUTBOTE.FailQuest();
++    if (G1R::Quest::SwampCamp_SCCHAPTER1_DRUGMONOPOL != nullptr && G1R::Quest::SwampCamp_SCCHAPTER1_DRUGMONOPOL.IsRunning())
++        G1R::Quest::SwampCamp_SCCHAPTER1_DRUGMONOPOL.FailQuest();
++    if (G1R::Quest::SwampCamp_SCCHAPTER2_KRAUTBOTE != nullptr && G1R::Quest::SwampCamp_SCCHAPTER2_KRAUTBOTE.IsRunning())
++        G1R::Quest::SwampCamp_SCCHAPTER2_KRAUTBOTE.FailQuest();
+ 
+ }
+ 
+@@ -1308,6 +1312,20 @@
+     if(IsValid(FCharacterUniqueName(n"OC_ORG_Mordrag_826").NPCState))
+         FCharacterUniqueName(n"OC_ORG_Mordrag_826").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_OC_ORG_Mordrag_826_AfterBeated::StaticClass());
+ 
++    if(IsValid(FCharacterUniqueName(n"OCR_GRD_Skip_211").NPCState) && FCharacterUniqueName(n"OCR_GRD_Skip_211").NPCState.HasAssignedDailyRoutine(UDailyRoutine_OCR_GRD_Skip_211_WaitYard::StaticClass()))
++        FCharacterUniqueName(n"OCR_GRD_Skip_211").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_OCR_GRD_Skip_211_Start::StaticClass());
++    if(IsValid(FCharacterUniqueName(n"OC_GRD_Guard15_231").NPCState) && FCharacterUniqueName(n"OC_GRD_Guard15_231").NPCState.HasAssignedDailyRoutine(UDailyRoutine_OC_GRD_Guard15_231_WaitYard::StaticClass()))
++        FCharacterUniqueName(n"OC_GRD_Guard15_231").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_OC_GRD_Guard15_231_Start::StaticClass());
++    if(IsValid(FCharacterUniqueName(n"OC_GRD_Guard26_252").NPCState) && FCharacterUniqueName(n"OC_GRD_Guard26_252").NPCState.HasAssignedDailyRoutine(UDailyRoutine_OC_GRD_Guard26_252_WaitYard::StaticClass()))
++        FCharacterUniqueName(n"OC_GRD_Guard26_252").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_OC_GRD_Guard26_252_Start::StaticClass());
++    if(IsValid(FCharacterUniqueName(n"OC_GRD_Guard16_232").NPCState) && FCharacterUniqueName(n"OC_GRD_Guard16_232").NPCState.HasAssignedDailyRoutine(UDailyRoutine_OC_GRD_Guard16_232_WaitYard::StaticClass()))
++        FCharacterUniqueName(n"OC_GRD_Guard16_232").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_OC_GRD_Guard16_232_Start::StaticClass());
++    if(IsValid(FCharacterUniqueName(n"OC_GRD_Guard09_225").NPCState) && FCharacterUniqueName(n"OC_GRD_Guard09_225").NPCState.HasAssignedDailyRoutine(UDailyRoutine_OC_GRD_Guard09_225_WaitYard::StaticClass()))
++        FCharacterUniqueName(n"OC_GRD_Guard09_225").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_OC_GRD_Guard09_225_Start::StaticClass());
++    if(IsValid(FCharacterUniqueName(n"OC_GRD_Guard11_227").NPCState) && FCharacterUniqueName(n"OC_GRD_Guard11_227").NPCState.HasAssignedDailyRoutine(UDailyRoutine_OC_GRD_Guard11_227_WaitYard::StaticClass()))
++        FCharacterUniqueName(n"OC_GRD_Guard11_227").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_OC_GRD_Guard11_227_Start::StaticClass());
++    if(IsValid(FCharacterUniqueName(n"OC_EBR_Bartholo_106").NPCState) && FCharacterUniqueName(n"OC_EBR_Bartholo_106").NPCState.HasAssignedDailyRoutine(UDailyRoutine_OC_EBR_Bartholo_106_WaitYard::StaticClass()))
++        FCharacterUniqueName(n"OC_EBR_Bartholo_106").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_OC_EBR_Bartholo_106_Start::StaticClass());
+     if(IsValid(FCharacterUniqueName(n"OC_KDF_Milten").NPCState))
+     {
+         FCharacterUniqueName(n"OC_KDF_Milten").NPCState.SetTrueGuild(UGE_Guild_None);
+@@ -1556,6 +1574,7 @@
+     {
+         FCharacterUniqueName(n"NC_SLD_Gorn_699").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_NC_SLD_Gorn_699_Followtofmc::StaticClass());
+         FCharacterUniqueName(n"NC_SLD_Gorn_699").NPCState.JoinPartyOf(FCharacterUniqueName(n"Hero").CharacterState);
++        G1R::UStoryG1R::Get().Gorn_JoinedForFM = 1;
+     }
+ 
+     G1R::UStoryG1R::Get().FMHostile = 1;

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Conversation/Conversation_SC_NOV_VIRAN_1302.as
++++ b/Story/G1R/Conversation/Conversation_SC_NOV_VIRAN_1302.as
+@@ -470,7 +470,7 @@
+                     DB(int64(0xbb03bf33cc7222db), G1R.GuardDistraction >= 3);
+                 }
+                 
+-                return G1R.GuardDistraction >= 3;
++                return G1R.GuardDistraction >= 3 || (Quest::SwampCamp_SCCHAPTER3_KALOMEXPERIMENTS_KALOMEXPERIMENTS_OBJ_DISTRACT != nullptr && Quest::SwampCamp_SCCHAPTER3_KALOMEXPERIMENTS_KALOMEXPERIMENTS_OBJ_DISTRACT.IsRunning() && AGothicCharacterState::FindByUniqueName(n"SC_TPL_Templar19_1425") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_TPL_Templar19_1425").IsEveryoneOfThisKindDead());
+             }
+             
+             UFUNCTION(BlueprintOverride)

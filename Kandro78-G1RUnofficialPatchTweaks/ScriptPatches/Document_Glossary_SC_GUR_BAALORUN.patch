@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_SC_GUR_BAALORUN.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_SC_GUR_BAALORUN.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"SC_GUR_BAALORUN_1209") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_GUR_BAALORUN_1209").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_GUR_BAALORUN_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_GUR_BAALORUN_Ignore) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_GUR_BAALORUN_NewLeader)) && AGothicCharacterState::FindByUniqueName(n"SC_GUR_BAALORUN_1209") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_GUR_BAALORUN_1209").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

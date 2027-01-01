@@ -1,0 +1,74 @@
+--- a/Story/G1R/Conversation/Conversation_BC_BAN_BRANNOK_863.as
++++ b/Story/G1R/Conversation/Conversation_BC_BAN_BRANNOK_863.as
+@@ -874,12 +874,21 @@
+                 // Now, please, for the love of Innos, stop pestering me. 
+                 Brannok.AI.Say(LocText("TEXT_WIP_LHRCFQN_20241212_161835"));
+                 DC(int64(0x371beb2adcf6b938), EConversationDebugInfo::Done);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_OCBANDITSCAMP, Document::UDocumentSegment_CH3_OCBANDITSCAMP_FoundCamp);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_OCBANDITSCAMP, Document::UDocumentSegment_CH3_OCBANDITSCAMP_Trust);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_NCBANDITSCAMP, Document::UDocumentSegment_CH3_NCBANDITSCAMP_FoundCamp);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_NCBANDITSCAMP, Document::UDocumentSegment_CH3_NCBANDITSCAMP_Trust);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_SCBANDITSCAMP, Document::UDocumentSegment_CH3_SCBANDITSCAMP_FoundCamp);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_SCBANDITSCAMP, Document::UDocumentSegment_CH3_SCBANDITSCAMP_Trust);
++                if (Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP != nullptr && Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP.HasBeenStarted())
++                {
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_OCBANDITSCAMP, Document::UDocumentSegment_CH3_OCBANDITSCAMP_FoundCamp);
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_OCBANDITSCAMP, Document::UDocumentSegment_CH3_OCBANDITSCAMP_Trust);
++                }
++                if (Quest::NewCamp_NCCHAPTER3_NCBANDITSCAMP != nullptr && Quest::NewCamp_NCCHAPTER3_NCBANDITSCAMP.HasBeenStarted())
++                {
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_NCBANDITSCAMP, Document::UDocumentSegment_CH3_NCBANDITSCAMP_FoundCamp);
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_NCBANDITSCAMP, Document::UDocumentSegment_CH3_NCBANDITSCAMP_Trust);
++                }
++                if (Quest::SwampCamp_SCCHAPTER3_SCBANDITSCAMP != nullptr && Quest::SwampCamp_SCCHAPTER3_SCBANDITSCAMP.HasBeenStarted())
++                {
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_SCBANDITSCAMP, Document::UDocumentSegment_CH3_SCBANDITSCAMP_FoundCamp);
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_SCBANDITSCAMP, Document::UDocumentSegment_CH3_SCBANDITSCAMP_Trust);
++                }
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_BANDITSTRUST, Document::UDocumentSegment_CH3_BANDITSTRUST_Start);
+                 DC(int64(0x805acc2e0c489bb), EConversationDebugInfo::Executing);
+                 Brannok.AddItemToInventory(UItMs_FakeDiggerClothes, 1);
+@@ -1043,9 +1052,18 @@
+                 DC(int64(0x6f17b48ad99f75ac), EConversationDebugInfo::Done);
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_BC_BAN_BRANNOK, Document::UDocumentSegment_Glossary_BC_BAN_BRANNOK_Access);
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_BC_BAN_QUENTIN, Document::UDocumentSegment_Glossary_BC_BAN_QUENTIN_SmallInfo);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_OCBANDITSCAMP, Document::UDocumentSegment_CH3_OCBANDITSCAMP_TrustProved);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_NCBANDITSCAMP, Document::UDocumentSegment_CH3_NCBANDITSCAMP_TrustProved);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_SCBANDITSCAMP, Document::UDocumentSegment_CH3_SCBANDITSCAMP_TrustProved);
++                if (Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP != nullptr && Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP.HasBeenStarted())
++                {
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_OCBANDITSCAMP, Document::UDocumentSegment_CH3_OCBANDITSCAMP_TrustProved);
++                }
++                if (Quest::NewCamp_NCCHAPTER3_NCBANDITSCAMP != nullptr && Quest::NewCamp_NCCHAPTER3_NCBANDITSCAMP.HasBeenStarted())
++                {
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_NCBANDITSCAMP, Document::UDocumentSegment_CH3_NCBANDITSCAMP_TrustProved);
++                }
++                if (Quest::SwampCamp_SCCHAPTER3_SCBANDITSCAMP != nullptr && Quest::SwampCamp_SCCHAPTER3_SCBANDITSCAMP.HasBeenStarted())
++                {
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_SCBANDITSCAMP, Document::UDocumentSegment_CH3_SCBANDITSCAMP_TrustProved);
++                }
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_BANDITSTRUST, Document::UDocumentSegment_CH3_BANDITSTRUST_Completed);
+                 DC(int64(0x12fbdc35861b8b2e), EConversationDebugInfo::Executing);
+                 Quest::BanditsCamp_BANDITSTRUST_BANDITSTRUST_OBJ_REPORT.SucceedQuest();
+@@ -1146,9 +1164,18 @@
+                 Brannok.AI.Say(LocText("TEXT_WIP_AKGBIDI_20250130_004515"));
+                 DC(int64(0x4dc7a364aabac811), EConversationDebugInfo::Done);
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_BC_BAN_QUENTIN, Document::UDocumentSegment_Glossary_BC_BAN_QUENTIN_HateMages);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_OCBANDITSCAMP, Document::UDocumentSegment_CH3_OCBANDITSCAMP_Mages);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_NCBANDITSCAMP, Document::UDocumentSegment_CH3_NCBANDITSCAMP_Mages);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_SCBANDITSCAMP, Document::UDocumentSegment_CH3_SCBANDITSCAMP_Mages);
++                if (Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP != nullptr && Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP.HasBeenStarted())
++                {
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_OCBANDITSCAMP, Document::UDocumentSegment_CH3_OCBANDITSCAMP_Mages);
++                }
++                if (Quest::NewCamp_NCCHAPTER3_NCBANDITSCAMP != nullptr && Quest::NewCamp_NCCHAPTER3_NCBANDITSCAMP.HasBeenStarted())
++                {
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_NCBANDITSCAMP, Document::UDocumentSegment_CH3_NCBANDITSCAMP_Mages);
++                }
++                if (Quest::SwampCamp_SCCHAPTER3_SCBANDITSCAMP != nullptr && Quest::SwampCamp_SCCHAPTER3_SCBANDITSCAMP.HasBeenStarted())
++                {
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_SCBANDITSCAMP, Document::UDocumentSegment_CH3_SCBANDITSCAMP_Mages);
++                }
+             }
+         }
+         

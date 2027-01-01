@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_EBR_SCAR.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_EBR_SCAR.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_EBR_SCAR_101") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_EBR_SCAR_101").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_EBR_SCAR_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_EBR_SCAR_Women)) && AGothicCharacterState::FindByUniqueName(n"OC_EBR_SCAR_101") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_EBR_SCAR_101").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

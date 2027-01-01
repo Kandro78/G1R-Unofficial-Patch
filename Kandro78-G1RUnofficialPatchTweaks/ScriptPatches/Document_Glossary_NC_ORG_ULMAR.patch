@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_ULMAR.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_ULMAR.as
+@@ -23,7 +23,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_ORG_ULMAR_881N") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_ULMAR_881N").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_ULMAR_Introduction)) && AGothicCharacterState::FindByUniqueName(n"NC_ORG_ULMAR_881N") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_ULMAR_881N").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

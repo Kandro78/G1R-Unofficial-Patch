@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_SC_NOV_JORU.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_SC_NOV_JORU.as
+@@ -83,7 +83,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"SC_NOV_JORU_1305") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_NOV_JORU_1305").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_JORU_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_JORU_Help) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_JORU_Introduction_Shave) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_JORU_Razor) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_JORU_CampDivided) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_NOV_JORU_ReturnToSC)) && AGothicCharacterState::FindByUniqueName(n"SC_NOV_JORU_1305") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_NOV_JORU_1305").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

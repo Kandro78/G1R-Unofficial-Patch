@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_WEDGE.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_WEDGE.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_ORG_WEDGE_850") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_WEDGE_850").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_WEDGE_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_WEDGE_Teacher)) && AGothicCharacterState::FindByUniqueName(n"NC_ORG_WEDGE_850") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_WEDGE_850").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

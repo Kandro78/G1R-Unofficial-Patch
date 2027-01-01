@@ -1,0 +1,46 @@
+--- a/Story/G1R/Conversation/Conversation_SC_GUR_CORANGAR_1202.as
++++ b/Story/G1R/Conversation/Conversation_SC_GUR_CORANGAR_1202.as
+@@ -615,7 +615,6 @@
+                 Hero.AI.Say(LocText("TEXT_WIP_JGNROOD_20241111_140336"));
+                 DC(int64(0xd22ba0cdd0f60862), EConversationDebugInfo::Done);
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_SC_GUR_CORANGAR, Document::UDocumentSegment_Glossary_SC_GUR_CORANGAR_Introduction);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_SC_GUR_CORANGAR, Document::UDocumentSegment_Glossary_SC_GUR_CORANGAR_Teach);
+                 DB(int64(0xd22ba0cdd0f60867), Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_SwampCamp_Novice));
+                 DB(int64(0xd22ba0cdd0f6086e), Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_SwampCamp_Templar));
+                 
+@@ -633,6 +632,7 @@
+                     DC(int64(0xd22ba0cdd0f6086a), EConversationDebugInfo::Executing);
+                     // Now that you're a templar, I can. 
+                     CorAngar.AI.Say(LocText("TEXT_WIP_JGNROOD_20241111_140546"));
++                    GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_SC_GUR_CORANGAR, Document::UDocumentSegment_Glossary_SC_GUR_CORANGAR_Teach);
+                     DC(int64(0xd22ba0cdd0f6086a), EConversationDebugInfo::Done);
+                     DC(int64(0xd22ba0cdd0f6089c), EConversationDebugInfo::Executing);
+                     // That said, I will have to charge you for more advanced ...
+@@ -1721,7 +1721,10 @@
+                 if (ensure(IsValid(Ian))) { Ian.ExchangeDailyRoutineToClass(UDailyRoutine_OM_STT_Ian_301_GreatHearing); }
+                 DC(int64(0x19498533fa3b351c), EConversationDebugInfo::Done);
+                 DC(int64(0x8b2a4e84c87b8462), EConversationDebugInfo::Executing);
+-                if (ensure(IsValid(Ghorim))) { Ghorim.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Ghorim_1310_Sleepy); }
++                if (Quest::SwampCamp_SCCHAPTER1_GHORIMSRELIEF_GHORIMSRELIEF_OBJ_HARLOK == nullptr || !Quest::SwampCamp_SCCHAPTER1_GHORIMSRELIEF_GHORIMSRELIEF_OBJ_HARLOK.HasSucceeded())
++                {
++                    if (ensure(IsValid(Ghorim))) { Ghorim.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Ghorim_1310_Sleepy); }
++                }
+                 DC(int64(0x8b2a4e84c87b8462), EConversationDebugInfo::Done);
+                 DC(int64(0x8a1f86bb7cf2c4d1), EConversationDebugInfo::Executing);
+                 if (ensure(IsValid(GorNaZar))) { GorNaZar.ExchangeDailyRoutineToClass(UDailyRoutine_OG_TPL_GorNaZar_1446_Start); }
+@@ -2330,7 +2333,14 @@
+                 if (ensure(IsValid(Santino))) { Santino.ExchangeDailyRoutineToClass(UDailyRoutine_OM_STT_Santino_335_Chapter3); }
+                 DC(int64(0x1b672654c15595a3), EConversationDebugInfo::Done);
+                 DC(int64(0x8b2a4e84c87b8464), EConversationDebugInfo::Executing);
+-                if (ensure(IsValid(Ghorim))) { Ghorim.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Ghorim_1310_Start); }
++                if (Quest::SwampCamp_SCCHAPTER1_GHORIMSRELIEF_GHORIMSRELIEF_OBJ_HARLOK != nullptr && Quest::SwampCamp_SCCHAPTER1_GHORIMSRELIEF_GHORIMSRELIEF_OBJ_HARLOK.HasSucceeded())
++                {
++                    if (ensure(IsValid(Ghorim))) { Ghorim.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Ghorim_1310_Sleep); }
++                }
++                else
++                {
++                    if (ensure(IsValid(Ghorim))) { Ghorim.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Ghorim_1310_Start); }
++                }
+                 DC(int64(0x8b2a4e84c87b8464), EConversationDebugInfo::Done);
+                 DC(int64(0x3fad8d97598fa343), EConversationDebugInfo::Executing);
+                 if (ensure(IsValid(Lares))) { Lares.ExchangeDailyRoutineToClass(UDailyRoutine_NC_ORG_Lares_801_Collapse); }

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_FM_SLD_BALORO.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_FM_SLD_BALORO.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"FM_SLD_BALORO_753") != nullptr && AGothicCharacterState::FindByUniqueName(n"FM_SLD_BALORO_753").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_SLD_BALORO_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_SLD_BALORO_Lie)) && AGothicCharacterState::FindByUniqueName(n"FM_SLD_BALORO_753") != nullptr && AGothicCharacterState::FindByUniqueName(n"FM_SLD_BALORO_753").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

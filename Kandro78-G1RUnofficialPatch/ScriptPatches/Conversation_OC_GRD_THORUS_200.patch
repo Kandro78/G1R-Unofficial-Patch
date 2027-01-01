@@ -1,0 +1,21 @@
+--- a/Story/G1R/Conversation/Conversation_OC_GRD_THORUS_200.as
++++ b/Story/G1R/Conversation/Conversation_OC_GRD_THORUS_200.as
+@@ -21,7 +21,7 @@
+             
+             AGothicCharacterState GetBC_BAN_QUENTIN() const property
+             {
+-                return GetCharacter(n"BC_BAN_QUENTIN");
++                return GetCharacter(n"BC_BAN_Quentin_858");
+             }
+             
+             AGothicCharacterState GetHero() const property
+@@ -1657,6 +1657,9 @@
+                 if (Hero != nullptr && !Hero.HasItem(UItAt_Amulet_Brotherhood, 1, 0))
+                     return false;
+                 
++                if (Quest::SwampCamp_SCCHAPTER2_BOOK != nullptr && !Quest::SwampCamp_SCCHAPTER2_BOOK.IsRunning())
++                    return false;
++                
+                 if (G1R != nullptr && G1R.HasReachedChapter(4))
+                     return false;
+                 

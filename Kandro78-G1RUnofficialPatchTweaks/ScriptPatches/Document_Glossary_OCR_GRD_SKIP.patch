@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OCR_GRD_SKIP.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OCR_GRD_SKIP.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OCR_GRD_SKIP_211") != nullptr && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_SKIP_211").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OCR_GRD_SKIP_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OCR_GRD_SKIP_Dealer)) && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_SKIP_211") != nullptr && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_SKIP_211").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

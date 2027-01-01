@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OCR_GRD_SCATTY.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OCR_GRD_SCATTY.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OCR_GRD_SCATTY_210") != nullptr && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_SCATTY_210").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OCR_GRD_SCATTY_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OCR_GRD_SCATTY_Teacher)) && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_SCATTY_210") != nullptr && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_SCATTY_210").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

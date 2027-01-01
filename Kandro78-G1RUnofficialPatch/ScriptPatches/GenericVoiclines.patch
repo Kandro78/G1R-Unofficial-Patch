@@ -1,0 +1,32 @@
+--- a/Story/G1R/GenericVoiclines.as
++++ b/Story/G1R/GenericVoiclines.as
+@@ -34,7 +34,8 @@
+             UFUNCTION(BlueprintOverride)
+             bool CanBeSaidNow(const AGothicCharacterState Me, const AGothicCharacterState Other, FGenericVoicelineRequestContext Context) const
+             {
+-                return Me != nullptr && Me.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_FireMage);
++                return Me != nullptr && Me.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_FireMage)
++                    && Other != nullptr && (Other.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_FireMage) || Other.IsTrulyPartOfGuild(GameplayTag::Guild_Human_NewCamp_WaterMage));
+             }
+         }
+         
+@@ -48,7 +49,8 @@
+             UFUNCTION(BlueprintOverride)
+             bool CanBeSaidNow(const AGothicCharacterState Me, const AGothicCharacterState Other, FGenericVoicelineRequestContext Context) const
+             {
+-                return Me != nullptr && Me.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp);
++                return Me != nullptr && Me.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp)
++                    && Other != nullptr && (Other.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp));
+             }
+         }
+         
+@@ -62,7 +64,8 @@
+             UFUNCTION(BlueprintOverride)
+             bool CanBeSaidNow(const AGothicCharacterState Me, const AGothicCharacterState Other, FGenericVoicelineRequestContext Context) const
+             {
+-                return Me != nullptr && Me.IsTrulyPartOfGuild(GameplayTag::Guild_Human_SwampCamp);
++                return Me != nullptr && Me.IsTrulyPartOfGuild(GameplayTag::Guild_Human_SwampCamp)
++                    && Other != nullptr && (Other.IsTrulyPartOfGuild(GameplayTag::Guild_Human_SwampCamp));
+             }
+         }
+         

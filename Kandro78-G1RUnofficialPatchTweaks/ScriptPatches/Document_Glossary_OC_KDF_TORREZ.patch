@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_KDF_TORREZ.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_KDF_TORREZ.as
+@@ -59,7 +59,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return (AGothicCharacterState::FindByUniqueName(n"OC_KDF_TORREZ_405") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_KDF_TORREZ_405").IsEveryoneOfThisKindDead()) || (!IsCharacterInWorld(AGothicCharacterState::FindByUniqueName(n"OC_KDF_TORREZ_405")));
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_TORREZ_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_TORREZ_BasicMagic) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_TORREZ_Dealer) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_TORREZ_Teacher)) && ((AGothicCharacterState::FindByUniqueName(n"OC_KDF_TORREZ_405") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_KDF_TORREZ_405").IsEveryoneOfThisKindDead()) || (!IsCharacterInWorld(AGothicCharacterState::FindByUniqueName(n"OC_KDF_TORREZ_405"))));
+             }
+             
+             UFUNCTION(BlueprintOverride)

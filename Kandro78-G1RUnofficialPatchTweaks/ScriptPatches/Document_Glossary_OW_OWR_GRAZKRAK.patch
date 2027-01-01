@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OW_OWR_GRAZKRAK.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OW_OWR_GRAZKRAK.as
+@@ -23,7 +23,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OW_OWR_GRAZKRAK_2400") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OWR_GRAZKRAK_2400").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OWR_GRAZKRAK_Introduction)) && AGothicCharacterState::FindByUniqueName(n"OW_OWR_GRAZKRAK_2400") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OWR_GRAZKRAK_2400").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

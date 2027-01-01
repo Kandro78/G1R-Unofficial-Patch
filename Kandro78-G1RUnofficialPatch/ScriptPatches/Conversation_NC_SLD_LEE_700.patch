@@ -1,0 +1,58 @@
+--- a/Story/G1R/Conversation/Conversation_NC_SLD_LEE_700.as
++++ b/Story/G1R/Conversation/Conversation_NC_SLD_LEE_700.as
+@@ -21,7 +21,7 @@
+             
+             AGothicCharacterState GetBC_BAN_QUENTIN() const property
+             {
+-                return GetCharacter(n"BC_BAN_QUENTIN");
++                return GetCharacter(n"BC_BAN_Quentin_858");
+             }
+             
+             AGothicCharacterState GetHero() const property
+@@ -77,7 +77,6 @@
+                 // Can you train me? 
+                 Hero.AI.Say(LocText("TEXT_WIP_JGNROOD_20241111_143953"));
+                 DC(int64(0xd22ba0cdd0f60a7e), EConversationDebugInfo::Done);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_NC_SLD_LEE, Document::UDocumentSegment_Glossary_NC_SLD_LEE_Teacher);
+                 DB(int64(0x6c15dce33c63b3ae), Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_NewCamp));
+                 DB(int64(0x1360a142db120baf), Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_DemonSummoner));
+                 
+@@ -99,6 +98,7 @@
+                         DC(int64(0xd22ba0cdd0f60ac3), EConversationDebugInfo::Executing);
+                         // Now that you're one of us, yes. Lessons on swordplay ...
+                         Lee.AI.Say(LocText("TEXT_WIP_JGNROOD_20241111_144733"));
++                        GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_NC_SLD_LEE, Document::UDocumentSegment_Glossary_NC_SLD_LEE_Teacher);
+                         DC(int64(0xd22ba0cdd0f60ac3), EConversationDebugInfo::Done);
+                         DC(int64(0x2a2b6e49b3261b43), EConversationDebugInfo::Executing);
+                         Hero.AI.RememberCurrentStatsForTeachingConversation(Lee);
+@@ -231,7 +231,7 @@
+                 if (Hero != nullptr && Hero.HasLearnedSkill(UGE_Skill_Melee_TwoHanded_Trained))
+                     return false;
+                 
+-                if (Hero != nullptr && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_NewCamp))
++                if (Hero != nullptr && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_NewCamp) && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_DemonSummoner))
+                     return false;
+                 
+                 if (Hero != nullptr && Hero.HasLearnedSkill(UGE_Skill_Melee_TwoHanded_Master))
+@@ -344,7 +344,7 @@
+                 if (Hero != nullptr && Hero.HasLearnedSkill(UGE_Skill_Melee_TwoHanded_Master))
+                     return false;
+                 
+-                if (Hero != nullptr && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_NewCamp))
++                if (Hero != nullptr && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_NewCamp) && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_DemonSummoner))
+                     return false;
+                 
+                 if (Hero != nullptr && !Hero.HasLearnedSkill(UGE_Skill_Melee_TwoHanded_Trained))
+@@ -873,6 +873,12 @@
+                     DB(int64(0xe03daa3efbc91b69), Lee != nullptr && Lee.IsCloseToWaypoint(n"FP_NC_SMALLTALK_23", 1500.0f));
+                     DB(int64(0x86fa46146d71d9e1), Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP != nullptr && !Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP.HasSucceeded());
+                 }
++                
++                if (Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP_OCBANDITSCAMP_OBJ_QUENTIN != nullptr && Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP_OCBANDITSCAMP_OBJ_QUENTIN.HasSucceeded())
++                    return false;
++                
++                if (Quest::SwampCamp_SCCHAPTER3_SCBANDITSCAMP_SCBANDITSCAMP_OBJ_QUENTIN != nullptr && Quest::SwampCamp_SCCHAPTER3_SCBANDITSCAMP_SCBANDITSCAMP_OBJ_QUENTIN.HasSucceeded())
++                    return false;
+                 
+                 if (Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_NewCamp_Mercenary) && Lee != nullptr && Lee.IsCloseToWaypoint(n"FP_NC_SMALLTALK_23", 1500.0f) && Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP != nullptr && !Quest::OldCamp_OCCHAPTER3_OCBANDITSCAMP.HasSucceeded())
+                     return true;

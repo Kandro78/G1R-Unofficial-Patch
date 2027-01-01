@@ -1,0 +1,11 @@
+--- a/AI/AIAgent/Human/Config/UL_ORG_Rogue01_1501/CharacterDefinition_UL_ORG_Rogue01_1501.as
++++ b/AI/AIAgent/Human/Config/UL_ORG_Rogue01_1501/CharacterDefinition_UL_ORG_Rogue01_1501.as
+@@ -24,7 +24,7 @@
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Energy",14);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Ice",24);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Wind",14);
+-    default m_AbilitiesEffect = UGE_Human_ReducedDefeatedTime::StaticClass();
++    default m_AbilitiesEffect = UGE_Human::StaticClass();
+     default AddToInventory(UItMw_1H_Axe_Old_01::StaticClass(), 1, EInventoryTypes::MeleeSlot); 
+     default AddToInventory(UItFo_Loaf::StaticClass(), 1, EInventoryTypes::MainContainer); 
+     default AddToInventory(UItMi_Orenugget::StaticClass(), 9, EInventoryTypes::Pouch); 

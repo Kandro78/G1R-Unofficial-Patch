@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_VLK_HEREK.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_VLK_HEREK.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_VLK_HEREK_511") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_VLK_HEREK_511").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_VLK_HEREK_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_VLK_HEREK_Introduction_2)) && AGothicCharacterState::FindByUniqueName(n"OC_VLK_HEREK_511") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_VLK_HEREK_511").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

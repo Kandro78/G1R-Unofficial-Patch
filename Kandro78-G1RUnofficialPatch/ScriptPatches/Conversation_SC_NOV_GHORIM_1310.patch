@@ -1,0 +1,12 @@
+--- a/Story/G1R/Conversation/Conversation_SC_NOV_GHORIM_1310.as
++++ b/Story/G1R/Conversation/Conversation_SC_NOV_GHORIM_1310.as
+@@ -55,6 +55,9 @@
+                     return false;
+                 
+                 if (Quest::SwampCamp_SCCHAPTER3_ORCGRAVEYARD != nullptr && !Quest::SwampCamp_SCCHAPTER3_ORCGRAVEYARD.HasBeenStarted())
++                    return false;
++                
++                if (Quest::SwampCamp_SCCHAPTER1_GHORIMSRELIEF_GHORIMSRELIEF_OBJ_HARLOK != nullptr && Quest::SwampCamp_SCCHAPTER1_GHORIMSRELIEF_GHORIMSRELIEF_OBJ_HARLOK.HasSucceeded())
+                     return false;
+                 
+                 if (G1R != nullptr && G1R.HasReachedChapter(4))

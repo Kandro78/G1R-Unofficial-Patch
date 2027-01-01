@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OG_TPL_GORNAZAR.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OG_TPL_GORNAZAR.as
+@@ -23,7 +23,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OG_TPL_GORNAZAR_1446") != nullptr && AGothicCharacterState::FindByUniqueName(n"OG_TPL_GORNAZAR_1446").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OG_TPL_GORNAZAR_Introduction)) && AGothicCharacterState::FindByUniqueName(n"OG_TPL_GORNAZAR_1446") != nullptr && AGothicCharacterState::FindByUniqueName(n"OG_TPL_GORNAZAR_1446").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

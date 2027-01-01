@@ -1,0 +1,11 @@
+--- a/Story/G1R/Conversation/Conversation_NC_ORG_CIPHER_873.as
++++ b/Story/G1R/Conversation/Conversation_NC_ORG_CIPHER_873.as
+@@ -217,7 +217,7 @@
+                     DB(int64(0xa7c80a9d3df244bc), Hero != nullptr && Hero.HasItem(UItMi_Plants_Swampherb_01, 50, 0));
+                 }
+                 
+-                return Hero != nullptr && Hero.HasItem(UItMi_Plants_Swampherb_01, 50, 0);
++                return G1R.Balor_TellsNCDealer != 0 && Hero != nullptr && Hero.HasItem(UItMi_Plants_Swampherb_01, 50, 0);
+             }
+             
+             UFUNCTION(BlueprintOverride)

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OW_OWR_CHOKTA.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OW_OWR_CHOKTA.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OW_OWR_CHOKTA_2407") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OWR_CHOKTA_2407").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OWR_CHOKTA_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OWR_CHOKTA_Teacher)) && AGothicCharacterState::FindByUniqueName(n"OW_OWR_CHOKTA_2407") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OWR_CHOKTA_2407").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

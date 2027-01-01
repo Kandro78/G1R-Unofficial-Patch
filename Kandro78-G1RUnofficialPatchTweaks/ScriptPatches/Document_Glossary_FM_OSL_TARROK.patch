@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_FM_OSL_TARROK.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_FM_OSL_TARROK.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"FM_OSL_TARROK_2001") != nullptr && AGothicCharacterState::FindByUniqueName(n"FM_OSL_TARROK_2001").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_OSL_TARROK_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_OSL_TARROK_Ulumulu) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_OSL_TARROK_Fight)) && AGothicCharacterState::FindByUniqueName(n"FM_OSL_TARROK_2001") != nullptr && AGothicCharacterState::FindByUniqueName(n"FM_OSL_TARROK_2001").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

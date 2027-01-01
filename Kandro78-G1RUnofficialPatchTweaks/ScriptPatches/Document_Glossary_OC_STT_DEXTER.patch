@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_STT_DEXTER.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_STT_DEXTER.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_STT_DEXTER_329") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_STT_DEXTER_329").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_STT_DEXTER_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_STT_DEXTER_Trader)) && AGothicCharacterState::FindByUniqueName(n"OC_STT_DEXTER_329") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_STT_DEXTER_329").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

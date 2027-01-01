@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_GRD_KIRGO.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_GRD_KIRGO.as
+@@ -24,7 +24,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_GRD_KIRGO_251") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_GRD_KIRGO_251").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_GRD_KIRGO_Introduction)) && AGothicCharacterState::FindByUniqueName(n"OC_GRD_KIRGO_251") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_GRD_KIRGO_251").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

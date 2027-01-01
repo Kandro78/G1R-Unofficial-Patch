@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_FM_SLD_OKYL.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_FM_SLD_OKYL.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"FM_SLD_OKYL_752") != nullptr && AGothicCharacterState::FindByUniqueName(n"FM_SLD_OKYL_752").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_SLD_OKYL_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_SLD_OKYL_Who) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_SLD_OKYL_Access)) && AGothicCharacterState::FindByUniqueName(n"FM_SLD_OKYL_752") != nullptr && AGothicCharacterState::FindByUniqueName(n"FM_SLD_OKYL_752").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

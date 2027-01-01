@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OM_GRD_ASGHAN.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OM_GRD_ASGHAN.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OM_GRD_ASGHAN_263") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_GRD_ASGHAN_263").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_GRD_ASGHAN_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_GRD_ASGHAN_Impress)) && AGothicCharacterState::FindByUniqueName(n"OM_GRD_ASGHAN_263") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_GRD_ASGHAN_263").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

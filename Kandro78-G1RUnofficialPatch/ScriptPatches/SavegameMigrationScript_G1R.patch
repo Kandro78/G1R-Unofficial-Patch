@@ -1,0 +1,63 @@
+--- a/SavegameMigration/SavegameMigrationScript_G1R.as
++++ b/SavegameMigration/SavegameMigrationScript_G1R.as
+@@ -206,7 +206,7 @@
+     UFUNCTION(BlueprintOverride)
+     bool Migrate()
+     {
+-        if(GetStoryValueInt32(G1R::UStoryG1R, n"FireMagesDead") == 0)
++        if(GetStoryValueInt32(G1R::UStoryG1R, n"FireMagesDead") <= 0)
+             return false;
+ 
+         FName GuardGlobalID;
+@@ -313,7 +313,7 @@
+         if (!IsQuestInState(G1R::Quest::UQuest_OldCamp_OCCHAPTER3_OCBANDITSCAMP, EQuestState::Running))
+             return false;
+ 
+-        if(GetStoryValueInt32(G1R::UStoryG1R, n"FireMagesDead") == 0)
++        if(GetStoryValueInt32(G1R::UStoryG1R, n"FireMagesDead") <= 0)
+            return false;
+         
+         SetQuestState(G1R::Quest::UQuest_OldCamp_OCCHAPTER3_OCBANDITSCAMP, EQuestState::Failed);
+@@ -335,13 +335,13 @@
+         if (!FindGlobalIDForCharacter(UCharacterDefinition_Human_NC_ORG_Sharky_843, SharkyGlobalID))
+             return false;
+ 
+-        if (HasNPCDailyRoutine(SharkyGlobalID, UDailyRoutine_NC_ORG_Sharky_843_NewDealer) && GetStoryValueInt32(G1R::UStoryG1R, n"FireMagesDead") == 0)
++        if (HasNPCDailyRoutine(SharkyGlobalID, UDailyRoutine_NC_ORG_Sharky_843_NewDealer) && GetStoryValueInt32(G1R::UStoryG1R, n"FireMagesDead") <= 0)
+             return false;
+ 
+         if (HasNPCDailyRoutine(SharkyGlobalID, UDailyRoutine_NC_ORG_Sharky_843_Start) && GetStoryValueInt32(G1R::UStoryG1R, n"FireMagesDead") == 1)
+             return false;
+ 
+-        if(GetStoryValueInt32(G1R::UStoryG1R, n"FireMagesDead") == 0)
++        if(GetStoryValueInt32(G1R::UStoryG1R, n"FireMagesDead") <= 0)
+         {
+             SetNPCDailyRoutine(SharkyGlobalID, UDailyRoutine_NC_ORG_Sharky_843_NewDealer);
+         }
+@@ -377,7 +377,7 @@
+     UFUNCTION(BlueprintOverride)
+     bool Migrate()
+     {
+-        if(GetStoryValueInt32(G1R::UStoryG1R, n"ExploreSunkenTower") == 0)
++        if(GetStoryValueInt32(G1R::UStoryG1R, n"ExploreSunkenTower") <= 0)
+             return false;
+ 
+         FName StoneGlobalID;
+@@ -397,7 +397,7 @@
+     UFUNCTION(BlueprintOverride)
+     bool Migrate()
+     {
+-        if (GetStoryValueInt32(G1R::UStoryG1R, n"ExploreSunkenTower") == 0)
++        if (GetStoryValueInt32(G1R::UStoryG1R, n"ExploreSunkenTower") <= 0)
+             return false;
+ 
+         FName StoneGlobalID;
+@@ -417,7 +417,7 @@
+         if (!HasQuestBeenStarted(G1R::Quest::UQuest_ORCENCLAVE_ACCESSSLEEPERTEMPLE))
+             return false;
+ 
+-        if (GetStoryValueInt32(G1R::UStoryG1R, n"ForgedRivalries3_StoneKnowsDarrionAccept") != 0)
++        if (GetStoryValueInt32(G1R::UStoryG1R, n"ForgedRivalries3_StoneKnowsDarrionAccept") > 0)
+         {
+             SetNPCDailyRoutine(StoneGlobalID, UDailyRoutine_OCR_GRD_Stone_219_ScNew);
+             SetGuildEffectOfCharacter(StoneGlobalID, UGE_Guild_Human_SwampCamp_Novice);

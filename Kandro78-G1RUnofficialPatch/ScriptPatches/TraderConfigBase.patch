@@ -1,0 +1,12 @@
+--- a/Items/GenericItems/TraderConfigBase.as
++++ b/Items/GenericItems/TraderConfigBase.as
+@@ -106,6 +106,9 @@
+ 
+     void AddTraderItemAllDifficulties(TSubclassOf<UItemDefinition> item, int count, FString event)
+     {
++        // loading a save adds goods without a restock target a second time: every item gets a target from the start
++        if (event != "OnWorldStart")
++            AddTraderItemAllDifficulties(item, 0, "OnWorldStart");
+         int category = GetCategoryForItem(item);
+         int countEasy = RoundToInt(float(count) * GetTraderCategoryMultiplier(UResourcesDifficultySettings_Easy::StaticClass(), category));
+         int countStandard = RoundToInt(float(count) * GetTraderCategoryMultiplier(UResourcesDifficultySettings_Standard::StaticClass(), category));

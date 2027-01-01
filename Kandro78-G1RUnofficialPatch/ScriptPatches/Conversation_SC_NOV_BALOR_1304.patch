@@ -1,0 +1,11 @@
+--- a/Story/G1R/Conversation/Conversation_SC_NOV_BALOR_1304.as
++++ b/Story/G1R/Conversation/Conversation_SC_NOV_BALOR_1304.as
+@@ -375,7 +375,7 @@
+                 DB(int64(0xb7cbf5a3a5759bf5), G1R.Balor_TellsNCDealer != 0);
+                 DB(int64(0x7018fa7f6d56c7e6), G1R.Balor_Harvest == 1);
+                 
+-                if (G1R.Balor_TellsNCDealer != 0)
++                if (G1R.Balor_TellsNCDealer != 0 && G1R.Balor_Harvest != 1)
+                 {
+                     DC(int64(0xb7cbf5a3a5759bf6), EConversationDebugInfo::Executing);
+                     // Riiiight ... so you can sell it to the New Campers ...

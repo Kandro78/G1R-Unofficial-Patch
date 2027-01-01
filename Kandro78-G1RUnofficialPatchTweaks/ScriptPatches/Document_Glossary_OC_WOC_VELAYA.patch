@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_WOC_VELAYA.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_WOC_VELAYA.as
+@@ -71,7 +71,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_WOC_VELAYA_108") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_WOC_VELAYA_108").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_WOC_VELAYA_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_WOC_VELAYA_Discussion) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_WOC_VELAYA_Traitor) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_WOC_VELAYA_Escape) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_WOC_VELAYA_Safe)) && AGothicCharacterState::FindByUniqueName(n"OC_WOC_VELAYA_108") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_WOC_VELAYA_108").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

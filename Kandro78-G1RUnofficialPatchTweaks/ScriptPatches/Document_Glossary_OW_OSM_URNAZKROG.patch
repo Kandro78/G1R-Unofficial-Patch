@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OW_OSM_URNAZKROG.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OW_OSM_URNAZKROG.as
+@@ -59,7 +59,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OW_OSM_URNAZKROG_2401") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OSM_URNAZKROG_2401").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OSM_URNAZKROG_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OSM_URNAZKROG_Chosen) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OSM_URNAZKROG_DifferentOpinion) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OSM_URNAZKROG_AccesToTemple)) && AGothicCharacterState::FindByUniqueName(n"OW_OSM_URNAZKROG_2401") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OSM_URNAZKROG_2401").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

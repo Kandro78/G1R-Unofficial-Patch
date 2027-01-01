@@ -1,0 +1,28 @@
+--- a/Story/G1R/Conversation/Conversation_SC_GUR_CORKALOM_1201.as
++++ b/Story/G1R/Conversation/Conversation_SC_GUR_CORKALOM_1201.as
+@@ -2334,7 +2334,7 @@
+                     Hero.AddItemToInventory(UItFo_Potion_Mana_03, 3);
+                     DC(int64(0x988a6494be4149dc), EConversationDebugInfo::Done);
+                     DC(int64(0x988a6494be4149de), EConversationDebugInfo::Executing);
+-                    Hero.AI.GiveItemTo(CorKalom, UItAt_Crawler_01, 10);
++                    Hero.RemoveItemFromInventory(UItAt_Crawler_01, 10, 0);
+                     DC(int64(0x988a6494be4149de), EConversationDebugInfo::Done);
+                     
+                     Other.Remember(n"choice_gur_1201_corkalom_crawlerzangen_exit_1");
+@@ -2349,7 +2349,7 @@
+                     Hero.AddItemToInventory(UItFo_Potion_Mana_02, 2);
+                     DC(int64(0x988a6494be4149e4), EConversationDebugInfo::Done);
+                     DC(int64(0x988a6494be4149e6), EConversationDebugInfo::Executing);
+-                    Hero.AI.GiveItemTo(CorKalom, UItAt_Crawler_01, 3);
++                    Hero.RemoveItemFromInventory(UItAt_Crawler_01, 3, 0);
+                     DC(int64(0x988a6494be4149e6), EConversationDebugInfo::Done);
+                     
+                     Other.Remember(n"choice_gur_1201_corkalom_crawlerzangen_exit_2");
+@@ -2367,6 +2367,7 @@
+                     CorKalom.AI.GiveItemTo(Hero, UItFo_Potion_Mana_01, 1);
+                     DC(int64(0x988a6494be4149ec), EConversationDebugInfo::Done);
+                     
++                    Hero.RemoveItemFromInventory(UItAt_Crawler_01, Hero.HasItem(UItAt_Crawler_01, 2, 0) ? 2 : 1, 0);
+                     Other.Remember(n"choice_gur_1201_corkalom_crawlerzangen_exit_3");
+                 }
+             }

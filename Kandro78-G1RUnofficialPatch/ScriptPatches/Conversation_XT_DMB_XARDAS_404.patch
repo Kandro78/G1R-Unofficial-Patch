@@ -1,0 +1,20 @@
+--- a/Story/G1R/Conversation/Conversation_XT_DMB_XARDAS_404.as
++++ b/Story/G1R/Conversation/Conversation_XT_DMB_XARDAS_404.as
+@@ -1508,7 +1508,7 @@
+                 G1R.WaterMaguesPermission = 1;
+                 DC(int64(0x1a0c7e304e9b5712), EConversationDebugInfo::Done);
+                 DC(int64(0xde2da8b75593002b), EConversationDebugInfo::Executing);
+-                if (ensure(IsValid(Lee))) { Lee.ExchangeDailyRoutineToClass(UDailyRoutine_NC_SLD_Lee_700_Start); }
++                if (ensure(IsValid(Lee)) && (Hero == nullptr || Hero.HasListenedTo(LocText("SLD_700_LEE_DAMNPAST_INFO_08_02")))) { Lee.ExchangeDailyRoutineToClass(UDailyRoutine_NC_SLD_Lee_700_Start); }
+                 DC(int64(0xde2da8b75593002b), EConversationDebugInfo::Done);
+             }
+         }
+@@ -2313,7 +2313,7 @@
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH5_URIZIEL, Document::UDocumentSegment_CH5_URIZIEL_Rune);
+                 DC(int64(0xa419a445a28a2711), EConversationDebugInfo::Unimplemented);
+                 
+-                if (/* Skip: has_talent */ false)
++                if (Hero != nullptr && !Hero.HasLearnedSkill(UGE_Skill_Mage_Circle_6))
+                 {
+                     DC(int64(0xa419a445a28a2712), EConversationDebugInfo::Executing);
+                     // I can - but a word of warning: you're not ready yet. ...

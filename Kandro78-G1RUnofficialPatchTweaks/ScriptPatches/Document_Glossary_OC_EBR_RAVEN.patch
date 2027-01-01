@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_EBR_RAVEN.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_EBR_RAVEN.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_EBR_RAVEN_105") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_EBR_RAVEN_105").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_EBR_RAVEN_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_EBR_RAVEN_Boss) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_EBR_RAVEN_SwampCamp)) && AGothicCharacterState::FindByUniqueName(n"OC_EBR_RAVEN_105") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_EBR_RAVEN_105").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

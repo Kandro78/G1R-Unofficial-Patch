@@ -1,0 +1,21 @@
+--- a/Story/G1R/Conversation/Conversation_OC_WOC_VELAYA_108.as
++++ b/Story/G1R/Conversation/Conversation_OC_WOC_VELAYA_108.as
+@@ -272,6 +272,9 @@
+                 if (Hero != nullptr && !Hero.IsInConversation())
+                     return false;
+                 
++                if (Gomez != nullptr && Gomez.IsEveryoneOfThisKindDead())
++                    return false;
++                
+                 return true;
+             }
+             
+@@ -306,7 +309,7 @@
+             default Rules.HideIfKnows(UChoiceVelaya137139);
+             
+             default RequiredNearbyCharacters.Add(n"Hero");
+-            default Rules.RequireCharacterCloseToWaypoint(n"HERO", n"WP_Velaya_Finale", 1000.0f, int64(0xb11e587503ea69b1));
++            default Rules.RequireCharacterCloseToWaypoint(n"HERO", n"WP_Velaya_Finale", 600.0f, int64(0xb11e587503ea69b1));
+             default Rules.HideIfKnows(UChoiceVelaya137139_0);
+             
+             UFUNCTION(BlueprintOverride)

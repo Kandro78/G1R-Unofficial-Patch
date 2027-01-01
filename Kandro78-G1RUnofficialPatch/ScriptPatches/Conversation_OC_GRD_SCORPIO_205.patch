@@ -1,0 +1,29 @@
+--- a/Story/G1R/Conversation/Conversation_OC_GRD_SCORPIO_205.as
++++ b/Story/G1R/Conversation/Conversation_OC_GRD_SCORPIO_205.as
+@@ -585,7 +585,7 @@
+                     DB(int64(0x73ddac48ae3dae7e), Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_Guard));
+                 }
+                 
+-                return Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_Guard);
++                return Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_Guard) && G1R != nullptr && !G1R.HasReachedChapter(4);
+             }
+             
+             UFUNCTION(BlueprintOverride)
+@@ -638,7 +638,7 @@
+                     DB(int64(0x73ddac48ae3dae66), G1R != nullptr && !G1R.HasReachedChapter(4));
+                 }
+                 
+-                if (Quest::OldCamp_OCCHAPTER1_JOINOC != nullptr && !Quest::OldCamp_OCCHAPTER1_JOINOC.HasSucceeded())
++                if (G1R.Thorus_Permission_Exterior == 0 && Quest::OldCamp_OCCHAPTER1_JOINOC != nullptr && !Quest::OldCamp_OCCHAPTER1_JOINOC.HasSucceeded())
+                     return false;
+                 
+                 if (G1R != nullptr && G1R.HasReachedChapter(4))
+@@ -825,7 +825,7 @@
+                     DB(int64(0x73ddac48ae3dae7a), Hero != nullptr && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_Guard));
+                 }
+                 
+-                return Hero != nullptr && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_Guard);
++                return Hero != nullptr && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_OldCamp_Guard) && G1R.FireMagesDead == 0;
+             }
+             
+             UFUNCTION(BlueprintOverride)

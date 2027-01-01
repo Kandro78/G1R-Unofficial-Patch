@@ -1,0 +1,24 @@
+--- a/Story/G1R/Conversation/Conversation_OC_KDF_MILTEN.as
++++ b/Story/G1R/Conversation/Conversation_OC_KDF_MILTEN.as
+@@ -327,6 +327,12 @@
+             default Rules.HideIfKnows(UChoiceMilten106630);
+             
+             default Rules.RequireCharacterHasListenedTo(n"HERO", LocText("TEXT_WIP_VACYRLF_20240725_173636"), int64(0xd14ef02467f8de44));
++            
++            UFUNCTION(BlueprintOverride)
++            bool IsVisible() const
++            {
++                return Quest::SleeperTemple_STCHAPTER5_URIZIEL_URIZIEL_OBJ_MILTEN == nullptr || !Quest::SleeperTemple_STCHAPTER5_URIZIEL_URIZIEL_OBJ_MILTEN.HasSucceeded();
++            }
+             
+             UFUNCTION(BlueprintOverride)
+             void Act()
+@@ -1038,7 +1044,7 @@
+             
+             default Rules.HideIfKnows(UChoiceMilten76716);
+             
+-            default Rules.RequireCharacterHasListenedTo(n"HERO", LocText("TEXT_WIP_BPPCYMI_20250120_152417"), int64(0x58f395bf0c1adf6a));
++            default Rules.RequireCharacterHasListenedTo(n"HERO", LocText("TEXT_WIP_BPPCYMI_20250120_152259"), int64(0x58f395bf0c1adf6a));
+             
+             UFUNCTION(BlueprintOverride)
+             bool IsVisible() const

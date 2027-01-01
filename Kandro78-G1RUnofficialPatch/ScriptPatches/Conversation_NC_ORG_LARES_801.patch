@@ -1,0 +1,10 @@
+--- a/Story/G1R/Conversation/Conversation_NC_ORG_LARES_801.as
++++ b/Story/G1R/Conversation/Conversation_NC_ORG_LARES_801.as
+@@ -972,6 +972,7 @@
+                 DC(int64(0xd9e510f986d14bbe), EConversationDebugInfo::Done);
+                 DC(int64(0x37bd0af5f6d33d33), EConversationDebugInfo::Executing);
+                 G1R.Thorus_Permission_Exterior = 0;
++                G1R.Thorus_AmuletShown = 0;
+                 DC(int64(0x37bd0af5f6d33d33), EConversationDebugInfo::Done);
+                 DB(int64(0x3eed5775e7b3eaf9), Quest::OldCamp_OCCHAPTER1_FISKNEWDEALER != nullptr && Quest::OldCamp_OCCHAPTER1_FISKNEWDEALER.IsRunning());
+                 

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_KDF_CORRISTO.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_KDF_CORRISTO.as
+@@ -95,7 +95,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return (AGothicCharacterState::FindByUniqueName(n"OC_KDF_CORRISTO_402") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_KDF_CORRISTO_402").IsEveryoneOfThisKindDead()) || (!IsCharacterInWorld(AGothicCharacterState::FindByUniqueName(n"OC_KDF_CORRISTO_402")));
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_CORRISTO_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_CORRISTO_Teacher) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_CORRISTO_DenyAccess) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_CORRISTO_RankUpFireMages) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_CORRISTO_RanUpFireMagesCompleted) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_CORRISTO_ImpressAlchemy) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_CORRISTO_ImpressInscription)) && ((AGothicCharacterState::FindByUniqueName(n"OC_KDF_CORRISTO_402") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_KDF_CORRISTO_402").IsEveryoneOfThisKindDead()) || (!IsCharacterInWorld(AGothicCharacterState::FindByUniqueName(n"OC_KDF_CORRISTO_402"))));
+             }
+             
+             UFUNCTION(BlueprintOverride)

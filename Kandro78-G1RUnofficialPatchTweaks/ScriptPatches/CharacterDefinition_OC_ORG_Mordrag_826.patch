@@ -1,0 +1,11 @@
+--- a/AI/AIAgent/Human/Config/OC_ORG_Mordrag_826/CharacterDefinition_OC_ORG_Mordrag_826.as
++++ b/AI/AIAgent/Human/Config/OC_ORG_Mordrag_826/CharacterDefinition_OC_ORG_Mordrag_826.as
+@@ -24,7 +24,7 @@
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Energy",14);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Ice",18);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Wind",12);
+-    default m_AbilitiesEffect = UGE_Human_ReducedDefeatedTime::StaticClass();
++    default m_AbilitiesEffect = UGE_Human::StaticClass();
+     default AddToInventory(UItKe_Lockpick::StaticClass(), 2, EInventoryTypes::MainContainer); 
+     default AddToInventory(UItMi_Orenugget::StaticClass(), 11, EInventoryTypes::MainContainer); 
+     default AddToInventory(UItFo_Rice::StaticClass(), 1, EInventoryTypes::MainContainer); 

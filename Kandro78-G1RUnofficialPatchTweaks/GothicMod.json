@@ -1,0 +1,23 @@
+{
+	"name": "Kandro78-G1RUnofficialPatchTweaks",
+	"title": "G1R Unofficial Patch - Optional Tweaks",
+	"author": "Kandro78",
+	"projectWebsiteURL": "",
+	"description": "Optional add-on to the G1R Unofficial Patch: closes exploits and changes a few design choices the patch itself leaves alone. Cor Kalom uses up the mandibles he is given, Gor Na Bar no longer carries a Brotherhood amulet, the gate guard notices Dusty from further away, Mordrag still offers his escort after Lares has started the joining quest, the uncharged Uriziel no longer calls itself the sword of Innos, a character card only gets its \"dead\" entry once you have that card, Grim and twelve others stay down after a knockout as long as everyone else, Lee waits on the bridge to tell his story as soon as Saturas sends you to Corristo, reassuring Seraphia about the Swamp Camp in chapter 3 keeps Syra alive until chapter 5, Fire Mages and Water Mages can sleep in the beds of their own circle, and a Fire Mage thrown out of the Old Camp can join the Water Mages without becoming a mercenary first and can still help Myxir for Lee afterwards.",
+	"modVersion": "1.0.12",
+	"metadata":
+	{
+		"SteamWorkshopID": "3837490952"
+	},
+	"scriptPreprocessorDefines": [],
+	"tags": [
+		"Enhancement"
+	],
+	"loadOrder": "Normal",
+	"dependencies": [
+		{
+			"name": "Kandro78-G1RUnofficialPatch",
+			"requiredVersion": ">=1.0.27"
+		}
+	]
+}

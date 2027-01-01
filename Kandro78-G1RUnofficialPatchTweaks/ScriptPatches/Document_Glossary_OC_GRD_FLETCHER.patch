@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_GRD_FLETCHER.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_GRD_FLETCHER.as
+@@ -48,7 +48,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_GRD_FLETCHER_255") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_GRD_FLETCHER_255").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_GRD_FLETCHER_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_GRD_FLETCHER_NightPatrol) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_GRD_FLETCHER_AfterFireMages)) && AGothicCharacterState::FindByUniqueName(n"OC_GRD_FLETCHER_255") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_GRD_FLETCHER_255").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

@@ -1,0 +1,12 @@
+--- a/Story/G1R/Conversation/Conversation_SC_GUR_BAALTONDRAL_1203.as
++++ b/Story/G1R/Conversation/Conversation_SC_GUR_BAALTONDRAL_1203.as
+@@ -201,6 +201,9 @@
+                 DC(int64(0x4e1dd85e807f5b9e), EConversationDebugInfo::Done);
+                 DC(int64(0x4e1dd85e807f5ba0), EConversationDebugInfo::Executing);
+                 Dusty.ExchangeDailyRoutineToClass(UDailyRoutine_OC_VLK_Dusty_524_Prepareritual);
++                AGothicCharacterState UP_Melvin = GetCharacter(n"SC_VLK_Melvin_582");
++                if (IsValid(UP_Melvin) && UP_Melvin.HasAssignedDailyRoutine(UDailyRoutine_SC_VLK_Melvin_582_WaitDusty))
++                    UP_Melvin.ExchangeDailyRoutineToClass(UDailyRoutine_SC_VLK_Melvin_582_Start);
+                 DC(int64(0x4e1dd85e807f5ba0), EConversationDebugInfo::Done);
+                 DC(int64(0x4e1dd85e807f5ba2), EConversationDebugInfo::Executing);
+                 Quest::SwampCamp_SCCHAPTER1_RECRUITDUSTY_RECRUITDUSTY_OBJ_ESCORT.SucceedQuest();

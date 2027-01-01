@@ -1,0 +1,11 @@
+--- a/AI/AIAgent/Human/Config/UL_ORG_Renyu_860/CharacterDefinition_UL_ORG_Renyu_860.as
++++ b/AI/AIAgent/Human/Config/UL_ORG_Renyu_860/CharacterDefinition_UL_ORG_Renyu_860.as
+@@ -24,7 +24,7 @@
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Energy",14);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Ice",18);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Wind",12);
+-    default m_AbilitiesEffect = UGE_Human_ReducedDefeatedTime::StaticClass();
++    default m_AbilitiesEffect = UGE_Human::StaticClass();
+     default AddToInventory(UItMi_Orenugget::StaticClass(), 22, EInventoryTypes::Pouch); 
+     default AddToInventory(UItFo_Potion_Health_01::StaticClass(), 1, EInventoryTypes::MainContainer); 
+     default AddToInventory(UItMw_1H_Mace_03::StaticClass(), 1, EInventoryTypes::MeleeSlot); 

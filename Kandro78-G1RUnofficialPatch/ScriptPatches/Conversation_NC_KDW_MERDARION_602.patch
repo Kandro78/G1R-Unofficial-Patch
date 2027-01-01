@@ -1,0 +1,18 @@
+--- a/Story/G1R/Conversation/Conversation_NC_KDW_MERDARION_602.as
++++ b/Story/G1R/Conversation/Conversation_NC_KDW_MERDARION_602.as
+@@ -71,7 +71,6 @@
+                 // I have studies to conduct. Now sod off. 
+                 Merdarion.AI.Say(LocText("TEXT_WIP_GSVMXID_20241017_140245"));
+                 DC(int64(0xe525574b1fff17a8), EConversationDebugInfo::Done);
+-                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_NC_KDW_MERDARION, Document::UDocumentSegment_Glossary_NC_KDW_MERDARION_Teach);
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_NC_KDW_MERDARION, Document::UDocumentSegment_Glossary_NC_KDW_MERDARION_Introduction);
+             }
+         }
+@@ -124,6 +123,7 @@
+                 
+                 // (sighs) Well, you're one of us now, so I suppose it ...
+                 Merdarion.AI.Say(LocText("TEXT_WIP_CDCKZPD_20241107_135955"));
++                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_NC_KDW_MERDARION, Document::UDocumentSegment_Glossary_NC_KDW_MERDARION_Teach);
+                 DC(int64(0xa7deef969d1cb427), EConversationDebugInfo::Done);
+             }
+         }

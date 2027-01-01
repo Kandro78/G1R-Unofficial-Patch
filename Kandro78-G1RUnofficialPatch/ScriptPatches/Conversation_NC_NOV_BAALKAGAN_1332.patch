@@ -1,0 +1,12 @@
+--- a/Story/G1R/Conversation/Conversation_NC_NOV_BAALKAGAN_1332.as
++++ b/Story/G1R/Conversation/Conversation_NC_NOV_BAALKAGAN_1332.as
+@@ -338,6 +338,9 @@
+                     DB(int64(0x2a9e1a8fd4762484), Hero != nullptr && !Hero.HasListenedTo(LocText("DIA_BAALKAGAN_SUCCESS_TAKESCROLLS_13_01")));
+                     DB(int64(0xec5c436c4aea1c92), G1R != nullptr && G1R.IsInChapter(1));
+                 }
++                
++                if (Hero == nullptr || !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None))
++                    return false;
+                 
+                 if (Hero != nullptr && !Hero.HasListenedTo(LocText("DIA_BAALKAGAN_SUCCESS_TAKESCROLLS_13_01")))
+                     return true;

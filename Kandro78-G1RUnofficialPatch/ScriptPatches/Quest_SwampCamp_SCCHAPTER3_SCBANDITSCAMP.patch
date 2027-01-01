@@ -1,0 +1,11 @@
+--- a/Story/G1R/Quest/Quest_SwampCamp_SCCHAPTER3_SCBANDITSCAMP.as
++++ b/Story/G1R/Quest/Quest_SwampCamp_SCCHAPTER3_SCBANDITSCAMP.as
+@@ -15,7 +15,7 @@
+             default QuestKind = EQuestKind::Side;
+             default QuestGiverCharacterUniqueName = n"SC_GUR_BAALORUN_1209";
+             
+-            AGothicCharacterState GetBC_BAN_QUENTIN() const property { return GetCharacter(n"BC_BAN_QUENTIN"); }
++            AGothicCharacterState GetBC_BAN_QUENTIN() const property { return GetCharacter(n"BC_BAN_Quentin_858"); }
+             AGothicCharacterState GetHero() const property { return GetCharacter(n"Hero"); }
+             
+             UFUNCTION(BlueprintOverride)

@@ -1,0 +1,11 @@
+--- a/AI/AIAgent/Human/Config/UL_ORG_Jacko_862/CharacterDefinition_UL_ORG_Jacko_862.as
++++ b/AI/AIAgent/Human/Config/UL_ORG_Jacko_862/CharacterDefinition_UL_ORG_Jacko_862.as
+@@ -24,7 +24,7 @@
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Energy",14);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Ice",18);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Wind",12);
+-    default m_AbilitiesEffect = UGE_Human_ReducedDefeatedTime::StaticClass();
++    default m_AbilitiesEffect = UGE_Human::StaticClass();
+     default AddToInventory(UItKe_Lockpick::StaticClass(), 3, EInventoryTypes::Pouch); 
+     default AddToInventory(UItMi_Orenugget::StaticClass(), 28, EInventoryTypes::Pouch); 
+     default AddToInventory(UItMw_1H_Torch::StaticClass(), 1, EInventoryTypes::TorchSlot); 

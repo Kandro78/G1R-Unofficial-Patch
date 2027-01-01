@@ -1,0 +1,29 @@
+--- a/Story/G1R/Conversation/Conversation_OC_VLK_GRIM_580.as
++++ b/Story/G1R/Conversation/Conversation_OC_VLK_GRIM_580.as
+@@ -579,7 +579,7 @@
+                 DC(int64(0xf325dca8ec466c26), EConversationDebugInfo::Done);
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH1_LOSTAMULET, Document::UDocumentSegment_CH1_LOSTAMULET_Dead);
+                 DC(int64(0x4adba253335671be), EConversationDebugInfo::Executing);
+-                Grim.AI.StartAttackingImmediately(Hero);
++                Grim.AI.StartPettyFightWeaponToDeath(Hero);
+                 DC(int64(0x4adba253335671be), EConversationDebugInfo::Done);
+                 DB(int64(0x2534e7d64e3d7d48), OC_VLK_DIGGER18_520 != nullptr && !OC_VLK_DIGGER18_520.IsEveryoneOfThisKindDead());
+                 DB(int64(0x2534e7d64e3d7d49), Grim != nullptr && Grim.IsCloseToCharacter(OC_VLK_DIGGER18_520, 1000.0f));
+@@ -587,7 +587,7 @@
+                 if (OC_VLK_DIGGER18_520 != nullptr && !OC_VLK_DIGGER18_520.IsEveryoneOfThisKindDead() && Grim != nullptr && Grim.IsCloseToCharacter(OC_VLK_DIGGER18_520, 1000.0f))
+                 {
+                     DC(int64(0x4adba253335671b8), EConversationDebugInfo::Executing);
+-                    if (ensure(IsValid(OC_VLK_DIGGER18_520)) && ensure(IsValid(OC_VLK_DIGGER18_520.AI))) { OC_VLK_DIGGER18_520.AI.StartAttackingImmediately(Hero); }
++                    if (ensure(IsValid(OC_VLK_DIGGER18_520)) && ensure(IsValid(OC_VLK_DIGGER18_520.AI))) { OC_VLK_DIGGER18_520.AI.StartPettyFightWeaponToDeath(Hero); }
+                     DC(int64(0x4adba253335671b8), EConversationDebugInfo::Done);
+                 }
+                 DB(int64(0x2534e7d64e3d7d4d), OC_VLK_DIGGER29_534 != nullptr && !OC_VLK_DIGGER29_534.IsEveryoneOfThisKindDead());
+@@ -596,7 +596,7 @@
+                 if (OC_VLK_DIGGER29_534 != nullptr && !OC_VLK_DIGGER29_534.IsEveryoneOfThisKindDead() && Grim != nullptr && Grim.IsCloseToCharacter(OC_VLK_DIGGER29_534, 1000.0f))
+                 {
+                     DC(int64(0x4adba253335671b1), EConversationDebugInfo::Executing);
+-                    if (ensure(IsValid(OC_VLK_DIGGER29_534)) && ensure(IsValid(OC_VLK_DIGGER29_534.AI))) { OC_VLK_DIGGER29_534.AI.StartAttackingImmediately(Hero); }
++                    if (ensure(IsValid(OC_VLK_DIGGER29_534)) && ensure(IsValid(OC_VLK_DIGGER29_534.AI))) { OC_VLK_DIGGER29_534.AI.StartPettyFightWeaponToDeath(Hero); }
+                     DC(int64(0x4adba253335671b1), EConversationDebugInfo::Done);
+                 }
+                 DC(int64(0xf325dca8ec466c1b), EConversationDebugInfo::Executing);

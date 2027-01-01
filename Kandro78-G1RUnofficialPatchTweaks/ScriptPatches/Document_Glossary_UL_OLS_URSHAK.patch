@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_UL_OLS_URSHAK.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_UL_OLS_URSHAK.as
+@@ -83,7 +83,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"UL_OSL_URSHAK_2200") != nullptr && AGothicCharacterState::FindByUniqueName(n"UL_OSL_URSHAK_2200").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_OLS_URSHAK_Introduction_Teacher) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_OLS_URSHAK_TheMysteriousOrc) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_OLS_URSHAK_FindUlumulu) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_OLS_URSHAK_OrcEnclaveEntrance) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_OLS_URSHAK_LearnOrcish) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_UL_OLS_URSHAK_Helper)) && AGothicCharacterState::FindByUniqueName(n"UL_OSL_URSHAK_2200") != nullptr && AGothicCharacterState::FindByUniqueName(n"UL_OSL_URSHAK_2200").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

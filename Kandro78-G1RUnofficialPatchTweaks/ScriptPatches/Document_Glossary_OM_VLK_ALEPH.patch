@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OM_VLK_ALEPH.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OM_VLK_ALEPH.as
+@@ -59,7 +59,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OM_VLK_ALEPH_585") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_VLK_ALEPH_585").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_VLK_ALEPH_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_VLK_ALEPH_Gossip) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_VLK_ALEPH_SecretLocation) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_VLK_ALEPH_Lock)) && AGothicCharacterState::FindByUniqueName(n"OM_VLK_ALEPH_585") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_VLK_ALEPH_585").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

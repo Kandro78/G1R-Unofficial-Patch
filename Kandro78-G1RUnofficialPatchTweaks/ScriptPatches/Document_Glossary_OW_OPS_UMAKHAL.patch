@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OW_OPS_UMAKHAL.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OW_OPS_UMAKHAL.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OW_OPS_UMAKHAL_2402") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OPS_UMAKHAL_2402").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OPS_UMAKHAL_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OPS_UMAKHAL_ThroneRoom) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OPS_UMAKHAL_StopFollowing)) && AGothicCharacterState::FindByUniqueName(n"OW_OPS_UMAKHAL_2402") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OPS_UMAKHAL_2402").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

@@ -1,0 +1,14 @@
+--- a/Story/G1R/Quest/Quest_Locations_OldCampGlossary_OldCampEntry2.as
++++ b/Story/G1R/Quest/Quest_Locations_OldCampGlossary_OldCampEntry2.as
+@@ -11,7 +11,10 @@
+             UFUNCTION(BlueprintOverride)
+             bool ShouldSucceed() const
+             {
+-                return G1R.FireMagesPermission != 0;
++                if (G1R.FireMagesPermission != 0)
++                    return true;
++                AGothicCharacterState UPHero = GetCharacter(n"HERO");
++                return G1R.HasReachedChapter(4) && UPHero != nullptr && UPHero.HasEverEnteredArea(GameplayTag::Area_OldCamp_Castle_Room_FireMagesBuilding);
+             }
+             
+             UFUNCTION(BlueprintOverride)

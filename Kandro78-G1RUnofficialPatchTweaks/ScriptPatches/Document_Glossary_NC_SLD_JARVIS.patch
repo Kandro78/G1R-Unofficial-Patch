@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_SLD_JARVIS.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_SLD_JARVIS.as
+@@ -23,7 +23,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_SLD_JARVIS_728") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_SLD_JARVIS_728").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_SLD_JARVIS_Introduction)) && AGothicCharacterState::FindByUniqueName(n"NC_SLD_JARVIS_728") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_SLD_JARVIS_728").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_SC_VLK_MELVIN.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_SC_VLK_MELVIN.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"SC_VLK_MELVIN_582") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_VLK_MELVIN_582").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_VLK_MELVIN_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_VLK_MELVIN_SleeperTemple)) && AGothicCharacterState::FindByUniqueName(n"SC_VLK_MELVIN_582") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_VLK_MELVIN_582").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

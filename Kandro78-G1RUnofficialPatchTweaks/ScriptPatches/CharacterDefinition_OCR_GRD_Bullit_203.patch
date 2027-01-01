@@ -1,0 +1,11 @@
+--- a/AI/AIAgent/Human/Config/OCR_GRD_Bullit_203/CharacterDefinition_OCR_GRD_Bullit_203.as
++++ b/AI/AIAgent/Human/Config/OCR_GRD_Bullit_203/CharacterDefinition_OCR_GRD_Bullit_203.as
+@@ -24,7 +24,7 @@
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Energy",20);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Ice",26);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Wind",22);
+-    default m_AbilitiesEffect = UGE_Human_ReducedDefeatedTime::StaticClass();
++    default m_AbilitiesEffect = UGE_Human::StaticClass();
+     default AddToInventory(UItMw_1H_Sword_04::StaticClass(), 1, EInventoryTypes::MeleeSlot); 
+     default AddToInventory(UItRw_Crossbow_01::StaticClass(), 1, EInventoryTypes::RangedSlot); 
+     default AddToInventory(UItAm_Bolt::StaticClass(), 17, EInventoryTypes::MainContainer); 

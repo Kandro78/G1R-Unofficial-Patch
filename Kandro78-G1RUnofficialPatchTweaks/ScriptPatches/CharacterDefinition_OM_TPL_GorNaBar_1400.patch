@@ -1,0 +1,10 @@
+--- a/AI/AIAgent/Human/Config/OM_TPL_GorNaBar_1400/CharacterDefinition_OM_TPL_GorNaBar_1400.as
++++ b/AI/AIAgent/Human/Config/OM_TPL_GorNaBar_1400/CharacterDefinition_OM_TPL_GorNaBar_1400.as
+@@ -24,7 +24,6 @@
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Energy",22);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Ice",22);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Wind",22);
+-    default AddToInventory(UItAt_Amulet_Brotherhood::StaticClass(), 1, EInventoryTypes::MainContainer); 
+     default AddToInventory(UItMw_2H_Sword_Light_03::StaticClass(), 1, EInventoryTypes::MeleeSlot); 
+     default AddToInventory(UItFo_Soup::StaticClass(), 1, EInventoryTypes::MainContainer); 
+     default AddToInventory(UItMi_Joint_03::StaticClass(), 1, EInventoryTypes::MainContainer); 

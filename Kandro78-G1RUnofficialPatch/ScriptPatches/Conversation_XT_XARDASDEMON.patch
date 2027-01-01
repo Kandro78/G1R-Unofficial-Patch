@@ -1,0 +1,18 @@
+--- a/Story/G1R/Conversation/Conversation_XT_XARDASDEMON.as
++++ b/Story/G1R/Conversation/Conversation_XT_XARDASDEMON.as
+@@ -347,8 +347,14 @@
+             default Caption = LocText("INFO_XARDASDEMON_MASTERHOW_15_01");
+             default PriorityRank = 1;
+             
+-            default Rules.AllowIfCharacterHasKnowledgeOf(UChoiceXardasdemonIntro);
+             default Rules.HideIfKnows(UChoiceXardasdemonMasterhow);
++            
++            // the greeting's own condition instead of "greeting heard"
++            UFUNCTION(BlueprintOverride)
++            bool IsVisible() const
++            {
++                return Quest::NewCamp_NCCHAPTER4_FINDXARDAS != nullptr && Quest::NewCamp_NCCHAPTER4_FINDXARDAS.HasBeenStarted();
++            }
+             
+             UFUNCTION(BlueprintOverride)
+             void Act()

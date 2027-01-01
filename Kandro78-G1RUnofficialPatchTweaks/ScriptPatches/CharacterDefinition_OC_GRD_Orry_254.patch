@@ -1,0 +1,11 @@
+--- a/AI/AIAgent/Human/Config/OC_GRD_Orry_254/CharacterDefinition_OC_GRD_Orry_254.as
++++ b/AI/AIAgent/Human/Config/OC_GRD_Orry_254/CharacterDefinition_OC_GRD_Orry_254.as
+@@ -24,7 +24,7 @@
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Energy",18);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Ice",22);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Wind",18);
+-    default m_AbilitiesEffect = UGE_Human_ReducedDefeatedTime::StaticClass();
++    default m_AbilitiesEffect = UGE_Human::StaticClass();
+     default AddToInventory(UItMw_1H_Sword_01::StaticClass(), 1, EInventoryTypes::MeleeSlot); 
+     default AddToInventory(UItRw_Crossbow_01::StaticClass(), 1, EInventoryTypes::RangedSlot); 
+     default AddToInventory(UItAm_Bolt::StaticClass(), 11, EInventoryTypes::MainContainer); 

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_GRD_CUTTER.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_GRD_CUTTER.as
+@@ -23,7 +23,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OCR_GRD_CUTTER_208") != nullptr && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_CUTTER_208").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_GRD_CUTTER_Introduction)) && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_CUTTER_208") != nullptr && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_CUTTER_208").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

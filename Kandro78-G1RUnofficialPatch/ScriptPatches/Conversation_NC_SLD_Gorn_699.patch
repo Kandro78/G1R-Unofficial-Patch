@@ -1,0 +1,42 @@
+--- a/Story/G1R/Conversation/Conversation_NC_SLD_Gorn_699.as
++++ b/Story/G1R/Conversation/Conversation_NC_SLD_Gorn_699.as
+@@ -1587,8 +1587,6 @@
+             
+             default Rules.HideIfKnows(UChoiceGornFreemine);
+             
+-            default Rules.RequireCharacterHasListenedTo(n"HERO", LocText("INFO_SATURAS_MURDER_14_05"), int64(0xa09d6bcc2e76592));
+-            
+             UFUNCTION(BlueprintOverride)
+             bool IsVisible() const
+             {
+@@ -1597,7 +1595,7 @@
+                     DB(int64(0xa09d6bcc2e76593), Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN != nullptr && !Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN.HasBeenStarted());
+                 }
+                 
+-                return Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN != nullptr && !Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN.HasBeenStarted();
++                return G1R.FireMagesDead > 0 && Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN != nullptr && !Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN.HasBeenStarted();
+             }
+             
+             UFUNCTION(BlueprintOverride)
+@@ -1641,11 +1639,10 @@
+             default Caption = FText::FromString("[Forced Conversation]");;
+             default PriorityRank = -1;
+             default ForceSettings.ApproachBy = EConversationForceWalk::None;
++            default ForceSettings.RangeType = EConversationForceRangeType::SurroundingRange;
+             
+             default Rules.HideIfKnows(UChoiceGornGuardnc);
+             
+-            default Rules.RequireCharacterHasListenedTo(n"HERO", LocText("INFO_SATURAS_MURDER_14_05"), int64(0xa09d6bcc2e7659b));
+-            
+             UFUNCTION(BlueprintOverride)
+             bool IsVisible() const
+             {
+@@ -1654,7 +1651,7 @@
+                     DB(int64(0xe449908c8b4f4d85), Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN != nullptr && !Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN.HasBeenStarted());
+                 }
+                 
+-                return Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN != nullptr && !Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN.HasBeenStarted();
++                return G1R.FireMagesDead > 0 && Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN != nullptr && !Quest::ValleyOfMines_VoMCHAPTER4_FINDORCSHAMAN.HasBeenStarted();
+             }
+             
+             UFUNCTION(BlueprintOverride)

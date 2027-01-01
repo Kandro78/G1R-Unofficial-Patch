@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_WOLF.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_WOLF.as
+@@ -59,7 +59,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_ORG_WOLF_855") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_WOLF_855").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_WOLF_Introduction_Armor) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_WOLF_TeachBow) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_WOLF_TradeBow) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_WOLF_TradeSkins_Trader)) && AGothicCharacterState::FindByUniqueName(n"NC_ORG_WOLF_855") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_WOLF_855").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_KDF_RODRIGUEZ.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_KDF_RODRIGUEZ.as
+@@ -23,7 +23,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return (AGothicCharacterState::FindByUniqueName(n"OC_KDF_RODRIGUEZ_400") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_KDF_RODRIGUEZ_400").IsEveryoneOfThisKindDead()) || (!IsCharacterInWorld(AGothicCharacterState::FindByUniqueName(n"OC_KDF_RODRIGUEZ_400")));
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_KDF_RODRIGUEZ_Introduction)) && ((AGothicCharacterState::FindByUniqueName(n"OC_KDF_RODRIGUEZ_400") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_KDF_RODRIGUEZ_400").IsEveryoneOfThisKindDead()) || (!IsCharacterInWorld(AGothicCharacterState::FindByUniqueName(n"OC_KDF_RODRIGUEZ_400"))));
+             }
+             
+             UFUNCTION(BlueprintOverride)

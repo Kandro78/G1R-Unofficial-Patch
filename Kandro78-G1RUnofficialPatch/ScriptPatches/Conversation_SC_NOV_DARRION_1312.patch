@@ -1,0 +1,40 @@
+--- a/Story/G1R/Conversation/Conversation_SC_NOV_DARRION_1312.as
++++ b/Story/G1R/Conversation/Conversation_SC_NOV_DARRION_1312.as
+@@ -2340,7 +2340,8 @@
+                 Darrion.AI.Say(LocText("TEXT_WIP_TRYREI_20241211_163734"));
+                 DC(int64(0xaa0a3e56784d73df), EConversationDebugInfo::Done);
+                 DC(int64(0x805acc2e0c489bb), EConversationDebugInfo::Executing);
+-                Darrion.AddItemToInventory(UItMs_StoneSketch, 1);
++                if (Hero != nullptr && !Hero.HasItem(UItMs_StoneSketch, 1, 0))
++                    Darrion.AddItemToInventory(UItMs_StoneSketch, 1);
+                 DC(int64(0x805acc2e0c489bb), EConversationDebugInfo::Done);
+                 DC(int64(0x29c6f9942ac73400), EConversationDebugInfo::Executing);
+                 G1R.Darrion_MakeKey = FInGameTime::Now();
+@@ -2349,7 +2350,8 @@
+                 Darrion.AI.EndAnyOngoingInteraction();
+                 DC(int64(0xb389e02722739d27), EConversationDebugInfo::Done);
+                 DC(int64(0xb389e02722739d29), EConversationDebugInfo::Executing);
+-                Darrion.AI.GiveItemTo(Hero, UItMs_StoneSketch, 1);
++                if (Hero != nullptr && !Hero.HasItem(UItMs_StoneSketch, 1, 0))
++                    Darrion.AI.GiveItemTo(Hero, UItMs_StoneSketch, 1);
+                 DC(int64(0xb389e02722739d29), EConversationDebugInfo::Done);
+                 DC(int64(0xaa0a3e56784d73e0), EConversationDebugInfo::Executing);
+                 EndConversation();
+@@ -2473,13 +2475,15 @@
+                 Darrion.AI.Say(LocText("TEXT_WIP_TRYREI_20241211_153825"));
+                 DC(int64(0xb75d79e3d48fe68), EConversationDebugInfo::Done);
+                 DC(int64(0x805acc2e0c489bb), EConversationDebugInfo::Executing);
+-                Darrion.AddItemToInventory(UItMs_StoneSketch, 1);
++                if (Hero != nullptr && !Hero.HasItem(UItMs_StoneSketch, 1, 0))
++                    Darrion.AddItemToInventory(UItMs_StoneSketch, 1);
+                 DC(int64(0x805acc2e0c489bb), EConversationDebugInfo::Done);
+                 DC(int64(0x17cb8402a110ff6e), EConversationDebugInfo::Executing);
+                 Darrion.AI.EndAnyOngoingInteraction();
+                 DC(int64(0x17cb8402a110ff6e), EConversationDebugInfo::Done);
+                 DC(int64(0x17cb8402a110ff70), EConversationDebugInfo::Executing);
+-                Darrion.AI.GiveItemTo(Hero, UItMs_StoneSketch, 1);
++                if (Hero != nullptr && !Hero.HasItem(UItMs_StoneSketch, 1, 0))
++                    Darrion.AI.GiveItemTo(Hero, UItMs_StoneSketch, 1);
+                 DC(int64(0x17cb8402a110ff70), EConversationDebugInfo::Done);
+                 DC(int64(0x80ac2d222e8b38fb), EConversationDebugInfo::Executing);
+                 // Did you get that from the castle? Looks like warder ...

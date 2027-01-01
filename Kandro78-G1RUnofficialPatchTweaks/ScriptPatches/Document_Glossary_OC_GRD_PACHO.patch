@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_GRD_PACHO.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_GRD_PACHO.as
+@@ -23,7 +23,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_GRD_PACHO_224") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_GRD_PACHO_224").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_GRD_PACHO_Introduction)) && AGothicCharacterState::FindByUniqueName(n"OC_GRD_PACHO_224") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_GRD_PACHO_224").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

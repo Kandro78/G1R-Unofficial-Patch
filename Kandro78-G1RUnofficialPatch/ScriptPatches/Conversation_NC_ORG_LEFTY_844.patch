@@ -1,0 +1,11 @@
+--- a/Story/G1R/Conversation/Conversation_NC_ORG_LEFTY_844.as
++++ b/Story/G1R/Conversation/Conversation_NC_ORG_LEFTY_844.as
+@@ -71,7 +71,7 @@
+                 if (Quest::NewCamp_NCCHAPTER1_CARRYWATER != nullptr && Quest::NewCamp_NCCHAPTER1_CARRYWATER.HasBeenStarted())
+                     return false;
+                 
+-                return true;
++                return Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None);
+             }
+             
+             UFUNCTION(BlueprintOverride)

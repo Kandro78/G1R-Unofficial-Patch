@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_BAU_JEREMIAH.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_BAU_JEREMIAH.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_BAU_JEREMIAH_912") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_BAU_JEREMIAH_912").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_JEREMIAH_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_JEREMIAH_Trader)) && AGothicCharacterState::FindByUniqueName(n"NC_BAU_JEREMIAH_912") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_BAU_JEREMIAH_912").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

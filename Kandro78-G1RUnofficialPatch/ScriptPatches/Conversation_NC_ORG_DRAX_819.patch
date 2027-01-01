@@ -1,0 +1,24 @@
+--- a/Story/G1R/Conversation/Conversation_NC_ORG_DRAX_819.as
++++ b/Story/G1R/Conversation/Conversation_NC_ORG_DRAX_819.as
+@@ -288,7 +288,7 @@
+                 DB(int64(0xc600b249feaf9e23), Hero != nullptr && !Hero.HasListenedTo(LocText("DIA_JARVIS_FIRST_08_00")));
+                 DB(int64(0x38a817431f4d12d1), Quest::SwampCamp_SCCHAPTER1_JOINPSI != nullptr && !Quest::SwampCamp_SCCHAPTER1_JOINPSI.HasSucceeded());
+                 
+-                if (((Quest::OldCamp_OCCHAPTER1_JOINOC != nullptr && Quest::OldCamp_OCCHAPTER1_JOINOC.IsRunning() && Hero != nullptr && !Hero.HasListenedTo(LocText("ORG_826_MORDRAG_ATNEWCAMP_11_01")) && Quest::SwampCamp_SCCHAPTER1_JOINPSI != nullptr && !Quest::SwampCamp_SCCHAPTER1_JOINPSI.HasSucceeded())) || ((Quest::OldCamp_OCCHAPTER1_JOINOC != nullptr && Quest::OldCamp_OCCHAPTER1_JOINOC.IsRunning() && Hero != nullptr && !Hero.HasListenedTo(LocText("DIA_JARVIS_FIRST_08_00")) && Quest::SwampCamp_SCCHAPTER1_JOINPSI != nullptr && !Quest::SwampCamp_SCCHAPTER1_JOINPSI.HasSucceeded())))
++                if (((((Quest::OldCamp_OCCHAPTER1_JOINOC != nullptr && Quest::OldCamp_OCCHAPTER1_JOINOC.IsRunning()) || (Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None))) && Hero != nullptr && !Hero.HasListenedTo(LocText("ORG_826_MORDRAG_ATNEWCAMP_11_01")) && Quest::SwampCamp_SCCHAPTER1_JOINPSI != nullptr && !Quest::SwampCamp_SCCHAPTER1_JOINPSI.HasSucceeded())) || ((((Quest::OldCamp_OCCHAPTER1_JOINOC != nullptr && Quest::OldCamp_OCCHAPTER1_JOINOC.IsRunning()) || (Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None))) && Hero != nullptr && !Hero.HasListenedTo(LocText("DIA_JARVIS_FIRST_08_00")) && Quest::SwampCamp_SCCHAPTER1_JOINPSI != nullptr && !Quest::SwampCamp_SCCHAPTER1_JOINPSI.HasSucceeded())))
+                 {
+                     DC(int64(0x6e82bb2180d88283), EConversationDebugInfo::Executing);
+                     // Alright, I'll show you the way. Stay tight.
+@@ -400,10 +400,10 @@
+                     DB(int64(0xc600b249feaf9e32), Hero != nullptr && !Hero.HasListenedTo(LocText("ORG_826_MORDRAG_ATNEWCAMP_11_01")));
+                 }
+                 
+-                if (Quest::OldCamp_OCCHAPTER1_JOINOC != nullptr && Quest::OldCamp_OCCHAPTER1_JOINOC.IsRunning() && Hero != nullptr && !Hero.HasListenedTo(LocText("DIA_JARVIS_FIRST_08_00")))
++                if (((Quest::OldCamp_OCCHAPTER1_JOINOC != nullptr && Quest::OldCamp_OCCHAPTER1_JOINOC.IsRunning()) || (Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None))) && Hero != nullptr && !Hero.HasListenedTo(LocText("DIA_JARVIS_FIRST_08_00")))
+                     return true;
+                 
+-                if (Quest::OldCamp_OCCHAPTER1_JOINOC != nullptr && Quest::OldCamp_OCCHAPTER1_JOINOC.IsRunning() && Hero != nullptr && !Hero.HasListenedTo(LocText("ORG_826_MORDRAG_ATNEWCAMP_11_01")))
++                if (((Quest::OldCamp_OCCHAPTER1_JOINOC != nullptr && Quest::OldCamp_OCCHAPTER1_JOINOC.IsRunning()) || (Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None))) && Hero != nullptr && !Hero.HasListenedTo(LocText("ORG_826_MORDRAG_ATNEWCAMP_11_01")))
+                     return true;
+                 
+                 return false;

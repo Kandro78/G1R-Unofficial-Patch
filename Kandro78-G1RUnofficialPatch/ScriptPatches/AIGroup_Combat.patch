@@ -1,0 +1,76 @@
+--- a/AI/States/FightAI/CombatState/AIGroup_Combat.as
++++ b/AI/States/FightAI/CombatState/AIGroup_Combat.as
+@@ -678,7 +678,7 @@
+ 
+         UpdateCombatCenterOfMass(DeltaSeconds);
+ 
+-        AttackTokenSystem.TickTimers();
++        AttackTokenSystem.TickTimers(DeltaSeconds);
+     }
+ 
+     /** Returns the character who is supposed to lead the fight, ie. give Roles to others. (optional) */
+@@ -1084,6 +1084,7 @@
+         _TokenMaximumOnRecover = InTokenMaximumOnRecover;
+         _TokenRecoverAmount = InTokenRecoverAmount;
+         _TokenRecoveryFrequencySeconds = InTokenRecoveryFrequencySeconds;
++        _TokenPool = InInitialTokenPoolAmount;
+     }
+ 
+     UPROPERTY()
+@@ -1185,7 +1186,7 @@
+         if (_TokenPool >= TokenMaximumOnRecover)
+             return true;
+ 
+-        _LastTimeTokenPoolWentUnderMaximum = FInGameTime::Now();
++        _RecoveryElapsed = 0.0f;
+         return true;
+     }
+ 
+@@ -1225,39 +1226,23 @@
+         return _CharactersWithToken.Contains(Character);
+     }
+ 
+-    void TickTimers()
+-    {
+-        // Nothing to do if token pool has never been under maximum
+-        if (!_LastTimeTokenPoolWentUnderMaximum.IsValid())
++    private float _RecoveryElapsed = 0.0f;
++
++    void TickTimers(float DeltaSeconds = 0.0f)
++    {
++        if (_TokenPool >= TokenMaximumOnRecover)
+             return;
+ 
+-        // Not enough time has passed since TokenPool under maximum
+-        float TimePassedSinceTokenPoolUnderMaximum = _LastTimeTokenPoolWentUnderMaximum.AgeInRealtimeSeconds;
+-        if (TimePassedSinceTokenPoolUnderMaximum < TokenRecoveryFrequencySeconds)
++        _RecoveryElapsed += DeltaSeconds;
++        if (_RecoveryElapsed < TokenRecoveryFrequencySeconds)
+             return;
+ 
+-        // Already recovered after last time under maximum
+-        if (_LastTimeTokenRecoveryTriggered.IsValid() && 
+-            _LastTimeTokenRecoveryTriggered.AgeInRealtimeSeconds + TokenRecoveryFrequencySeconds <= _LastTimeTokenPoolWentUnderMaximum.AgeInRealtimeSeconds)
+-            return;
+-
+-        if (!_LastTimeTokenRecoveryTriggered.IsValid())
+-        {
+-            RecoverTokenPool();
+-            return;
+-        }
+-
+-        // Not enough time has passed since last recovery
+-        float TimePassedSinceLastRecovery = _LastTimeTokenRecoveryTriggered.AgeInRealtimeSeconds;
+-        if (TimePassedSinceLastRecovery < TokenRecoveryFrequencySeconds)
+-            return;
+-
+         RecoverTokenPool();
+     }
+ 
+     private void RecoverTokenPool()
+     {
+         _TokenPool = Math::Clamp(_TokenPool + TokenRecoverAmount, 0, TokenMaximumOnRecover);
+-        _LastTimeTokenRecoveryTriggered = FInGameTime::Now();
++        _RecoveryElapsed = 0.0f;
+     }
+ }

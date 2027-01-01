@@ -1,0 +1,64 @@
+--- a/Story/G1R/Conversation/Conversation_Generic_AboutCamp_NC_SLD.as
++++ b/Story/G1R/Conversation/Conversation_Generic_AboutCamp_NC_SLD.as
+@@ -260,7 +260,7 @@
+                 if (Quest::NewCamp_NCCHAPTER1_SPREADJOINTS != nullptr && !Quest::NewCamp_NCCHAPTER1_SPREADJOINTS.HasBeenStarted())
+                     return false;
+                 
+-                if (Generic_AboutCamp_NC_SLD != nullptr && Generic_AboutCamp_NC_SLD.HasItem(UItMi_Joint_01, 1, 0))
++                if (Generic_AboutCamp_NC_SLD != nullptr && (Generic_AboutCamp_NC_SLD.HasItem(UItMi_Joint_01, 1, 0) || Generic_AboutCamp_NC_SLD.HasItem(UItMi_Joint_02, 1, 0) || Generic_AboutCamp_NC_SLD.HasItem(UItMi_Joint_03, 1, 0)))
+                     return false;
+                 
+                 return true;
+@@ -276,7 +276,7 @@
+                 DC(int64(0x716b63fb436e3219), EConversationDebugInfo::Done);
+                 DB(int64(0x4e041d4835f48268), Hero != nullptr && Hero.HasItem(UItMi_Joint_01, 1, 0));
+                 
+-                if (Hero != nullptr && Hero.HasItem(UItMi_Joint_01, 1, 0))
++                if (Hero != nullptr && (Hero.HasItem(UItMi_Joint_01, 1, 0) || Hero.HasItem(UItMi_Joint_02, 1, 0) || Hero.HasItem(UItMi_Joint_03, 1, 0)))
+                 {
+                     DC(int64(0xafe1a01e90e1457e), EConversationDebugInfo::Executing);
+                     Generic_AboutCamp_NC_SLD.AI.Say(GameplayTag::Sound_Voice_Conversation_Generic_AboutCamp_NC_SLD_NCSLDInterested_ReplyYES);
+@@ -285,7 +285,12 @@
+                     Hero.AddItemToInventory(UItMi_Orenugget, 10);
+                     DC(int64(0x4e041d4835f48279), EConversationDebugInfo::Done);
+                     DC(int64(0x4e041d4835f4827b), EConversationDebugInfo::Executing);
+-                    Hero.AI.GiveItemTo(Generic_AboutCamp_NC_SLD, UItMi_Joint_01, 1);
++                    if (Hero.HasItem(UItMi_Joint_01, 1, 0))
++                        Hero.AI.GiveItemTo(Generic_AboutCamp_NC_SLD, UItMi_Joint_01, 1);
++                    else if (Hero.HasItem(UItMi_Joint_02, 1, 0))
++                        Hero.AI.GiveItemTo(Generic_AboutCamp_NC_SLD, UItMi_Joint_02, 1);
++                    else
++                        Hero.AI.GiveItemTo(Generic_AboutCamp_NC_SLD, UItMi_Joint_03, 1);
+                     DC(int64(0x4e041d4835f4827b), EConversationDebugInfo::Done);
+                     DC(int64(0x5f3c8045a8407178), EConversationDebugInfo::Executing);
+                     G1R.NC_JointsDistributed += 1;
+@@ -331,7 +336,7 @@
+                 if (Quest::NewCamp_NCCHAPTER1_SPREADJOINTS != nullptr && !Quest::NewCamp_NCCHAPTER1_SPREADJOINTS.HasBeenStarted())
+                     return false;
+                 
+-                if (Generic_AboutCamp_NC_SLD != nullptr && Generic_AboutCamp_NC_SLD.HasItem(UItMi_Joint_01, 1, 0))
++                if (Generic_AboutCamp_NC_SLD != nullptr && (Generic_AboutCamp_NC_SLD.HasItem(UItMi_Joint_01, 1, 0) || Generic_AboutCamp_NC_SLD.HasItem(UItMi_Joint_02, 1, 0) || Generic_AboutCamp_NC_SLD.HasItem(UItMi_Joint_03, 1, 0)))
+                     return false;
+                 
+                 return true;
+@@ -350,13 +355,18 @@
+                 DC(int64(0xafe1a01e90e0b54c), EConversationDebugInfo::Done);
+                 DB(int64(0x5f3c8045a84071f6), Hero != nullptr && Hero.HasItem(UItMi_Joint_01, 1, 0));
+                 
+-                if (Hero != nullptr && Hero.HasItem(UItMi_Joint_01, 1, 0))
++                if (Hero != nullptr && (Hero.HasItem(UItMi_Joint_01, 1, 0) || Hero.HasItem(UItMi_Joint_02, 1, 0) || Hero.HasItem(UItMi_Joint_03, 1, 0)))
+                 {
+                     DC(int64(0x5f3c8045a8407178), EConversationDebugInfo::Executing);
+                     G1R.NC_JointsDistributed += 1;
+                     DC(int64(0x5f3c8045a8407178), EConversationDebugInfo::Done);
+                     DC(int64(0x5f3c8045a840720e), EConversationDebugInfo::Executing);
+-                    Hero.AI.GiveItemTo(Generic_AboutCamp_NC_SLD, UItMi_Joint_01, 1);
++                    if (Hero.HasItem(UItMi_Joint_01, 1, 0))
++                        Hero.AI.GiveItemTo(Generic_AboutCamp_NC_SLD, UItMi_Joint_01, 1);
++                    else if (Hero.HasItem(UItMi_Joint_02, 1, 0))
++                        Hero.AI.GiveItemTo(Generic_AboutCamp_NC_SLD, UItMi_Joint_02, 1);
++                    else
++                        Hero.AI.GiveItemTo(Generic_AboutCamp_NC_SLD, UItMi_Joint_03, 1);
+                     DC(int64(0x5f3c8045a840720e), EConversationDebugInfo::Done);
+                     DC(int64(0xafe1a01e90e0b54e), EConversationDebugInfo::Executing);
+                     Generic_AboutCamp_NC_SLD.AI.Say(GameplayTag::Sound_Voice_Conversation_Generic_AboutCamp_NC_SLD_NCSLDSmokerolls_ReplyYES1);

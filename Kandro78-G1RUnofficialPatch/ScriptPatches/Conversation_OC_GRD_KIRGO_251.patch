@@ -1,0 +1,30 @@
+--- a/Story/G1R/Conversation/Conversation_OC_GRD_KIRGO_251.as
++++ b/Story/G1R/Conversation/Conversation_OC_GRD_KIRGO_251.as
+@@ -326,7 +326,6 @@
+             
+             default Rules.HideIfKnows(UChoiceKirgo133684);
+             
+-            default Rules.RequireCharacterHasListenedTo(n"HERO", LocText("TEXT_WIP_OHRCFQN_20241217_120452"), int64(0x44869f122f483ad5));
+             
+             UFUNCTION(BlueprintOverride)
+             bool IsVisible() const
+@@ -338,6 +337,9 @@
+                     DB(int64(0x44869f122f483ae0), NC_ORG_ROGUE35_884N != nullptr && NC_ORG_ROGUE35_884N.IsEveryoneOfThisKindDead());
+                     DB(int64(0x44869f122f483ae1), NC_ORG_ROGUE36_885N != nullptr && NC_ORG_ROGUE36_885N.IsEveryoneOfThisKindDead());
+                 }
++                
++                if (Quest::OldCamp_OCCHAPTER3_RANKUPGUARD_RANKUPGUARD_OBJ_MEETKIRGO == nullptr || !Quest::OldCamp_OCCHAPTER3_RANKUPGUARD_RANKUPGUARD_OBJ_MEETKIRGO.HasSucceeded())
++                    return false;
+                 
+                 if (NC_ORG_ROGUE33_882N != nullptr && !NC_ORG_ROGUE33_882N.IsEveryoneOfThisKindDead())
+                     return false;
+@@ -416,6 +418,9 @@
+                     return false;
+                 
+                 if (G1R.RecruitedDiggers != 3)
++                    return false;
++                
++                if (Quest::OldCamp_OCCHAPTER3_RANKUPGUARD_RANKUPGUARD_OBJ_MEETKIRGO != nullptr && Quest::OldCamp_OCCHAPTER3_RANKUPGUARD_RANKUPGUARD_OBJ_MEETKIRGO.HasSucceeded())
+                     return false;
+                 
+                 return true;

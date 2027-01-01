@@ -1,0 +1,18 @@
+--- a/Story/G1R/Conversation/Conversation_OC_KDF_CORRISTO_402.as
++++ b/Story/G1R/Conversation/Conversation_OC_KDF_CORRISTO_402.as
+@@ -2029,6 +2029,7 @@
+                 if (Quest::OldCamp_OCCHAPTER3_RANKUPGUARD != nullptr && Quest::OldCamp_OCCHAPTER3_RANKUPGUARD.IsRunning())
+                 {
+                     DC(int64(0x192d18d4e64b113f), EConversationDebugInfo::Executing);
++                    G1R.ReturnToDefaultDailyroutine();
+                     Quest::OldCamp_OCCHAPTER3_RANKUPGUARD.FailQuest();
+                     DC(int64(0x192d18d4e64b113f), EConversationDebugInfo::Done);
+                 }
+@@ -2257,7 +2258,6 @@
+                 Corristo.ExchangeDailyRoutineToClass(UDailyRoutine_OC_KDF_Corristo_402_LastChance);
+                 DC(int64(0x1d9a089e246f2b2a), EConversationDebugInfo::Done);
+                 DC(int64(0x54f8b21324f85c46), EConversationDebugInfo::Executing);
+-                if (ensure(IsValid(OC_GRD_GUARD07_222))) { OC_GRD_GUARD07_222.ExchangeDailyRoutineToClass(UDailyRoutine_OC_GRD_Guard07_222_FMTaken); }
+                 DC(int64(0x54f8b21324f85c46), EConversationDebugInfo::Done);
+                 DC(int64(0x1a789642623074ec), EConversationDebugInfo::Executing);
+                 Quest::ValleyOfMines_VoMCHAPTER4_FIREMAGES_FIREMAGES_OBJ_CORRISTO.SucceedQuest();

@@ -1,0 +1,56 @@
+--- a/Story/G1R/Conversation/Conversation_SC_NOV_LESTER.as
++++ b/Story/G1R/Conversation/Conversation_SC_NOV_LESTER.as
+@@ -1515,6 +1515,7 @@
+             default Caption = FText::FromString("[Forced Conversation]");;
+             default PriorityRank = -1;
+             default ForceSettings.ApproachBy = EConversationForceWalk::None;
++            default ForceSettings.RangeType = EConversationForceRangeType::FarRange;
+             
+             default Rules.HideIfKnows(UChoiceLester89073);
+             
+@@ -2361,6 +2362,45 @@
+                 EndConversation();
+                 DC(int64(0xb221732c2f20f564), EConversationDebugInfo::Done);
+                 return;
++            }
++        }
++        
++        
++        class UChoiceLesterUPDeed : UTopic_Hero__SC_NOV_LESTER
++        {
++            default DebugId = int64(0x5550000000000053);
++            default Caption = FText::FromString("[Forced Conversation]");
++            default PriorityRank = -1;
++            default ForceSettings.ApproachBy = EConversationForceWalk::None;
++            
++            default Rules.HideIfKnows(UChoiceLesterUPDeed);
++            
++            UFUNCTION(BlueprintOverride)
++            bool IsVisible() const
++            {
++                // the deed offer was heard already (deal or not)
++                if (Hero == nullptr || Hero.HasListenedTo(LocText("PC_PSIONIC_STORY_INFO_05_02")))
++                    return false;
++                
++                // only once the focus was found or handed to Saturas
++                if (!(Quest::SwampCamp_SCCHAPTER3_FORTRESS_FORTRESS_OBJ_FINDFOCUS != nullptr && Quest::SwampCamp_SCCHAPTER3_FORTRESS_FORTRESS_OBJ_FINDFOCUS.HasSucceeded()) && !Hero.HasListenedTo(LocText("INFO_SATURAS_BRINGFOCUS3_15_01")))
++                    return false;
++                
++                // Lester's own talk with the focus in hand (226336) can still come
++                if (Quest::SwampCamp_SCCHAPTER3_FORTRESS != nullptr && Quest::SwampCamp_SCCHAPTER3_FORTRESS.IsRunning() && Quest::SwampCamp_SCCHAPTER3_FORTRESS_FORTRESS_OBJ_LIBRARY != nullptr && !Quest::SwampCamp_SCCHAPTER3_FORTRESS_FORTRESS_OBJ_LIBRARY.HasSucceeded() && Hero.HasItem(UItMs_Focus_03, 1, 0))
++                    return false;
++                
++                return true;
++            }
++            
++            UFUNCTION(BlueprintOverride)
++            void Act()
++            {
++                // If you have a minute, I also found something else that ...
++                Lester.AI.Say(LocText("TEXT_WIP_SSOSVZF_20240506_155332_1609"));
++                Subdialog(
++                    UTopic_Lester_96509
++                );
+             }
+         }
+         

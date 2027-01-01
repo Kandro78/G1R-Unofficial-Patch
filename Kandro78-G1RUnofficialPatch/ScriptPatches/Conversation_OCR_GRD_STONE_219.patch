@@ -1,0 +1,38 @@
+--- a/Story/G1R/Conversation/Conversation_OCR_GRD_STONE_219.as
++++ b/Story/G1R/Conversation/Conversation_OCR_GRD_STONE_219.as
+@@ -1776,7 +1776,6 @@
+             default PriorityRank = 0;
+             default bIsSubTopic = true;
+             
+-            default Rules.HideIfKnows(UTopic_Stone_116267);
+             
+             UFUNCTION(BlueprintOverride)
+             void Act()
+@@ -2233,7 +2232,8 @@
+                     DB(int64(0xc185e3efc45d47e9), Quest::SwampCamp_SCCHAPTER3_FORGEDRIVALRIES_2_FORGEDRIVALRIES_2_OBJ_GETMATERIALS != nullptr && Quest::SwampCamp_SCCHAPTER3_FORGEDRIVALRIES_2_FORGEDRIVALRIES_2_OBJ_GETMATERIALS.IsRunning());
+                 }
+                 
+-                return Quest::SwampCamp_SCCHAPTER3_FORGEDRIVALRIES_2_FORGEDRIVALRIES_2_OBJ_GETMATERIALS != nullptr && Quest::SwampCamp_SCCHAPTER3_FORGEDRIVALRIES_2_FORGEDRIVALRIES_2_OBJ_GETMATERIALS.IsRunning();
++                return Quest::SwampCamp_SCCHAPTER3_FORGEDRIVALRIES_2_FORGEDRIVALRIES_2_OBJ_GETMATERIALS != nullptr && Quest::SwampCamp_SCCHAPTER3_FORGEDRIVALRIES_2_FORGEDRIVALRIES_2_OBJ_GETMATERIALS.IsRunning()
++                    && !(Quest::SwampCamp_SCCHAPTER3_FORGEDRIVALRIES_2_FORGEDRIVALRIES_2_OBJ_PAY != nullptr && Quest::SwampCamp_SCCHAPTER3_FORGEDRIVALRIES_2_FORGEDRIVALRIES_2_OBJ_PAY.HasSucceeded());
+             }
+             
+             UFUNCTION(BlueprintOverride)
+@@ -3725,7 +3725,7 @@
+                 if (G1R.ForgedRivalries3_StoneKnowsDarrionAccept != 0)
+                 {
+                     GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH5_FORGEDRIVALRIES_3, Document::UDocumentSegment_CH5_FORGEDRIVALRIES_3_FreeSC);
+-                    Print("Skipped Stone.ExchangeDailyRoutineToClass(UGoToAlongFreepoints_SC)");
++                    Stone.ExchangeDailyRoutineToClass(UDailyRoutine_OCR_GRD_Stone_219_ScNew);
+                     DC(int64(0x8a1f86bb7cf2c4f9), EConversationDebugInfo::Executing);
+                     if (ensure(IsValid(SC_NOV_NOVICE09_1316))) { SC_NOV_NOVICE09_1316.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Novice09_1316_ScNew); }
+                     DC(int64(0x8a1f86bb7cf2c4f9), EConversationDebugInfo::Done);
+@@ -3739,7 +3739,7 @@
+                 else
+                 {
+                     GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH5_FORGEDRIVALRIES_3, Document::UDocumentSegment_CH5_FORGEDRIVALRIES_3_FreeNC);
+-                    Print("Skipped Stone.ExchangeDailyRoutineToClass(UGoToAlongFreepoints_NC)");
++                    Stone.ExchangeDailyRoutineToClass(UDailyRoutine_OCR_GRD_Stone_219_NcNew);
+                     DC(int64(0xa202d7f962cedb95), EConversationDebugInfo::Executing);
+                     Stone.SetTrueGuild(UGE_Guild_Human_NewCamp_Scraper);
+                     DC(int64(0xa202d7f962cedb95), EConversationDebugInfo::Done);

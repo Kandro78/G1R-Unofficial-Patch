@@ -1,0 +1,28 @@
+--- a/Story/G1R/Conversation/Conversation_OC_EBR_BARTHOLO_106.as
++++ b/Story/G1R/Conversation/Conversation_OC_EBR_BARTHOLO_106.as
+@@ -78,8 +78,12 @@
+                 Bartholo.AI.Say(LocText("TEXT_WIP_QUKFIKD_20241028_161710"));
+                 DC(int64(0x45f83621a0ee6016), EConversationDebugInfo::Done);
+                 DC(int64(0xa01db6987b8062d), EConversationDebugInfo::Executing);
++                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_OC_EBR_BARTHOLO, Document::UDocumentSegment_Glossary_OC_EBR_BARTHOLO_Teleport);
+                 Bartholo.AI.StartAttackingImmediately(Hero);
+                 DC(int64(0xa01db6987b8062d), EConversationDebugInfo::Done);
++                if (IsValid(GetCharacter(n"OC_GRD_GUARD05_220")) && !GetCharacter(n"OC_GRD_GUARD05_220").IsDead() && IsValid(GetCharacter(n"OC_GRD_GUARD05_220").AI)) { GetCharacter(n"OC_GRD_GUARD05_220").AI.StartAttackingImmediately(Hero); }
++                if (IsValid(GetCharacter(n"OC_GRD_GUARD06_221")) && !GetCharacter(n"OC_GRD_GUARD06_221").IsDead() && IsValid(GetCharacter(n"OC_GRD_GUARD06_221").AI)) { GetCharacter(n"OC_GRD_GUARD06_221").AI.StartAttackingImmediately(Hero); }
++                if (IsValid(GetCharacter(n"OC_GRD_GUARD11_227")) && !GetCharacter(n"OC_GRD_GUARD11_227").IsDead() && IsValid(GetCharacter(n"OC_GRD_GUARD11_227").AI)) { GetCharacter(n"OC_GRD_GUARD11_227").AI.StartAttackingImmediately(Hero); }
+                 DC(int64(0xa01db6987b8062e), EConversationDebugInfo::Executing);
+                 EndConversation();
+                 DC(int64(0xa01db6987b8062e), EConversationDebugInfo::Done);
+@@ -135,8 +139,12 @@
+                 Bartholo.AI.Say(LocText("TEXT_WIP_QUKFIKD_20241028_161710"));
+                 DC(int64(0x82ad480cbb29c221), EConversationDebugInfo::Done);
+                 DC(int64(0xa01db6987b8062d), EConversationDebugInfo::Executing);
++                GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_Glossary_OC_EBR_BARTHOLO, Document::UDocumentSegment_Glossary_OC_EBR_BARTHOLO_Teleport);
+                 Bartholo.AI.StartAttackingImmediately(Hero);
+                 DC(int64(0xa01db6987b8062d), EConversationDebugInfo::Done);
++                if (IsValid(GetCharacter(n"OC_GRD_GUARD05_220")) && !GetCharacter(n"OC_GRD_GUARD05_220").IsDead() && IsValid(GetCharacter(n"OC_GRD_GUARD05_220").AI)) { GetCharacter(n"OC_GRD_GUARD05_220").AI.StartAttackingImmediately(Hero); }
++                if (IsValid(GetCharacter(n"OC_GRD_GUARD06_221")) && !GetCharacter(n"OC_GRD_GUARD06_221").IsDead() && IsValid(GetCharacter(n"OC_GRD_GUARD06_221").AI)) { GetCharacter(n"OC_GRD_GUARD06_221").AI.StartAttackingImmediately(Hero); }
++                if (IsValid(GetCharacter(n"OC_GRD_GUARD11_227")) && !GetCharacter(n"OC_GRD_GUARD11_227").IsDead() && IsValid(GetCharacter(n"OC_GRD_GUARD11_227").AI)) { GetCharacter(n"OC_GRD_GUARD11_227").AI.StartAttackingImmediately(Hero); }
+                 DC(int64(0x82ad480cbb29c228), EConversationDebugInfo::Executing);
+                 EndConversation();
+                 DC(int64(0x82ad480cbb29c228), EConversationDebugInfo::Done);

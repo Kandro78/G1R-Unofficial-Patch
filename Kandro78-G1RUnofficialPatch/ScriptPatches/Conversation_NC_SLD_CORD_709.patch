@@ -1,0 +1,24 @@
+--- a/Story/G1R/Conversation/Conversation_NC_SLD_CORD_709.as
++++ b/Story/G1R/Conversation/Conversation_NC_SLD_CORD_709.as
+@@ -82,9 +82,9 @@
+                 
+                 if (Hero != nullptr && Hero.HasEnoughSkillpointsToLearnSkill(UGE_Skill_Melee_OneHanded_Trained))
+                 {
+-                    DB(int64(0x1dfe82dfe349ab3a), Hero != nullptr && Hero.HasEnoughOreToLearnSkill(UGE_Skill_Melee_OneHanded_Trained));
+-                    
+-                    if (Hero != nullptr && Hero.HasEnoughOreToLearnSkill(UGE_Skill_Melee_OneHanded_Trained))
++                    DB(int64(0x1dfe82dfe349ab3a), Hero != nullptr && Hero.Inventory.GetOreCount() >= 30);
++                    
++                    if (Hero != nullptr && Hero.Inventory.GetOreCount() >= 30)
+                     {
+                         DC(int64(0xa7deef969d1cb52a), EConversationDebugInfo::Executing);
+                         // Good choice. Much of it comes down to posture. Some ...
+@@ -111,7 +111,7 @@
+                         Cord.AI.Say(LocText("TEXT_WIP_CDCKZPD_20241107_153817"));
+                         DC(int64(0xa7deef969d1cb530), EConversationDebugInfo::Done);
+                         DC(int64(0xe76d0fc02fc9eb02), EConversationDebugInfo::Executing);
+-                        Hero.LearnSkill(UGE_Skill_Melee_OneHanded_Trained);
++                        Hero.UP_LearnSkillForOre(UGE_Skill_Melee_OneHanded_Trained, 30);
+                         DC(int64(0xe76d0fc02fc9eb02), EConversationDebugInfo::Done);
+                         
+                         Other.Remember(n"choice_sld_709_cord_train_exit_1");

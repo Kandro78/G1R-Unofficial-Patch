@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_SFB_SENYAN.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_SFB_SENYAN.as
+@@ -23,7 +23,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_SFB_SENYAN_1000") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_SFB_SENYAN_1000").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_SFB_SENYAN_Introduction)) && AGothicCharacterState::FindByUniqueName(n"NC_SFB_SENYAN_1000") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_SFB_SENYAN_1000").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

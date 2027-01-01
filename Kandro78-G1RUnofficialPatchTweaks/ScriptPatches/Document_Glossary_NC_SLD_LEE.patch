@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_SLD_LEE.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_SLD_LEE.as
+@@ -71,7 +71,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_SLD_LEE_700") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_SLD_LEE_700").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_SLD_LEE_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_SLD_LEE_BecomeMercenary) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_SLD_LEE_SecondChance) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_SLD_LEE_BackStory) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_SLD_LEE_Teacher)) && AGothicCharacterState::FindByUniqueName(n"NC_SLD_LEE_700") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_SLD_LEE_700").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

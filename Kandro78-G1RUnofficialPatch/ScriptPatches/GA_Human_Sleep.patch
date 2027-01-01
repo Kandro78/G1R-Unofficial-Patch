@@ -1,0 +1,19 @@
+--- a/GAS/Abilities/Interact/Sleep/Base/GA_Human_Sleep.as
++++ b/GAS/Abilities/Interact/Sleep/Base/GA_Human_Sleep.as
+@@ -39,11 +39,11 @@
+ 	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch1).m_Messages.Add(LocText("UI_SleepEndedMessage_Well_3"));
+ 	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch1).m_Messages.Add(LocText("UI_SleepEndedMessage_Well_4"));
+ 	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch1).m_Messages.Add(LocText("UI_SleepEndedMessage_Well_5"));
+-	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch2).m_Messages.Add(LocText("UI_SleepEndedMessage_Strange_Ch1_1"));
+-	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch2).m_Messages.Add(LocText("UI_SleepEndedMessage_Strange_Ch1_2"));
+-	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch2).m_Messages.Add(LocText("UI_SleepEndedMessage_Strange_Ch1_3"));
+-	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch2).m_Messages.Add(LocText("UI_SleepEndedMessage_Strange_Ch1_4"));
+-	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch2).m_Messages.Add(LocText("UI_SleepEndedMessage_Strange_Ch1_5"));
++	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch1).m_Messages.Add(LocText("UI_SleepEndedMessage_Strange_Ch1_1"));
++	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch1).m_Messages.Add(LocText("UI_SleepEndedMessage_Strange_Ch1_2"));
++	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch1).m_Messages.Add(LocText("UI_SleepEndedMessage_Strange_Ch1_3"));
++	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch1).m_Messages.Add(LocText("UI_SleepEndedMessage_Strange_Ch1_4"));
++	default m_SleepEndedMessages.FindOrAdd(GameplayTag::Status_Dreams_Strange_Ch1).m_Messages.Add(LocText("UI_SleepEndedMessage_Strange_Ch1_5"));
+ 
+ 	// ===========================================
+ 	// CHAPTER 2 POOL

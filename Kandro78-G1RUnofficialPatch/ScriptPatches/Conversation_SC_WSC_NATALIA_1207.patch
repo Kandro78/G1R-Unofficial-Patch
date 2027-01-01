@@ -1,0 +1,38 @@
+--- a/Story/G1R/Conversation/Conversation_SC_WSC_NATALIA_1207.as
++++ b/Story/G1R/Conversation/Conversation_SC_WSC_NATALIA_1207.as
+@@ -93,7 +93,7 @@
+             default Caption = FText::FromString("[Forced Conversation]");;
+             default PriorityRank = -1;
+             default bIsAmbientTopic = true;
+-            default ForceSettings.RangeType = EConversationForceRangeType::SurroundingRange;
++            default ForceSettings.RangeType = EConversationForceRangeType::FarRange;
+             
+             default Rules.HideIfKnows(UChoiceNatalia216279);
+             
+@@ -125,7 +125,7 @@
+             default Caption = FText::FromString("[Forced Conversation]");;
+             default PriorityRank = -1;
+             default bIsAmbientTopic = true;
+-            default ForceSettings.RangeType = EConversationForceRangeType::SurroundingRange;
++            default ForceSettings.RangeType = EConversationForceRangeType::FarRange;
+             
+             default Rules.HideIfKnows(UChoiceNatalia216298);
+             
+@@ -160,7 +160,7 @@
+             default DebugId = int64(0x377765fe256902cf);
+             default PriorityRank = -1;
+             default bIsAmbientTopic = true;
+-            default ForceSettings.RangeType = EConversationForceRangeType::SurroundingRange;
++            default ForceSettings.RangeType = EConversationForceRangeType::FarRange;
+             
+             UFUNCTION(BlueprintOverride)
+             void Act()
+@@ -179,7 +179,7 @@
+             default Caption = FText::FromString("[Forced Conversation]");;
+             default PriorityRank = -1;
+             default bIsAmbientTopic = true;
+-            default ForceSettings.RangeType = EConversationForceRangeType::SurroundingRange;
++            default ForceSettings.RangeType = EConversationForceRangeType::FarRange;
+             
+             default Rules.HideIfKnows(UChoiceNatalia216318);
+             

@@ -1,0 +1,10 @@
+--- a/AI/AIAgent/Human/Config/OC_GRD_Jackal_201/DailyRoutine_OC_GRD_Jackal_201.as
++++ b/AI/AIAgent/Human/Config/OC_GRD_Jackal_201/DailyRoutine_OC_GRD_Jackal_201.as
+@@ -35,6 +35,7 @@
+ UCLASS()
+ class UDailyRoutine_OC_GRD_Jackal_201_Fmtaken : UDailyRoutine_OC_GRD_Jackal_201_Ownership
+ {
++    default OverrideAllowBlockingPathWhileStationary = false;
+     default RolesWhileAssigned.AddTag(GameplayTag::Role_Guard_OC_Jackal);
+ 
+     default Schedule(3, 0, UAIState_Guard(), n"FP_FM_GUARD_44");

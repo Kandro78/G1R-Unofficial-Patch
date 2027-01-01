@@ -1,0 +1,29 @@
+--- a/Story/G1R/Conversation/Conversation_NC_KDW_CRONOS_604.as
++++ b/Story/G1R/Conversation/Conversation_NC_KDW_CRONOS_604.as
+@@ -191,7 +191,6 @@
+             
+             default Rules.HideIfKnows(UChoiceCronos93857);
+             
+-            default Rules.RequireCharacterHasListenedTo(n"HERO", LocText("TEXT_WIP_AGXCIAC_20240904_191104"), int64(0xffe334defa1e88a9));
+             
+             UFUNCTION(BlueprintOverride)
+             bool IsVisible() const
+@@ -204,6 +203,9 @@
+                 }
+                 
+                 if (Hero != nullptr && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_NewCamp))
++                    return false;
++                
++                if (Hero != nullptr && !(Hero.HasListenedTo(LocText("TEXT_WIP_AGXCIAC_20240904_191104")) || Hero.HasListenedTo(LocText("TEXT_WIP_RRBFMML_20240415_122504"))) && !Hero.HasListenedTo(LocText("DIA_CRONOS_BRIEF_08_03")))
+                     return false;
+                 
+                 if (Quest::NewCamp_NCCHAPTER2_CRONOS_MESSENGER != nullptr && Quest::NewCamp_NCCHAPTER2_CRONOS_MESSENGER.HasBeenStarted())
+@@ -225,7 +227,7 @@
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH2_CRONOS_MESSENGER, Document::UDocumentSegment_CH2_CRONOS_MESSENGER_Start);
+                 DB(int64(0xffe334defa1e88a8), Hero != nullptr && Hero.HasListenedTo(LocText("TEXT_WIP_AGXCIAC_20240904_191104")));
+                 
+-                if (Hero != nullptr && Hero.HasListenedTo(LocText("TEXT_WIP_AGXCIAC_20240904_191104")))
++                if (Hero != nullptr && (Hero.HasListenedTo(LocText("TEXT_WIP_AGXCIAC_20240904_191104")) || Hero.HasListenedTo(LocText("TEXT_WIP_RRBFMML_20240415_122504"))))
+                 {
+                     DC(int64(0xffe334defa1e88af), EConversationDebugInfo::Executing);
+                     // He said you could help me get into the Old Camp castle? 

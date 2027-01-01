@@ -1,0 +1,13 @@
+--- a/Gameplay/Environment/StageManager/RegionTrait_StageGomezInvulnerable.as
++++ b/Gameplay/Environment/StageManager/RegionTrait_StageGomezInvulnerable.as
+@@ -15,6 +15,10 @@
+             return false;
+         if(IsConcertCompleted())
+             return false;
++#ifdef WITH_STORY_G1R
++        if(G1R::UStoryG1R::Get() != nullptr && G1R::UStoryG1R::Get().HasReachedChapter(3))
++            return false;
++#endif
+         return true;
+    }
+ 

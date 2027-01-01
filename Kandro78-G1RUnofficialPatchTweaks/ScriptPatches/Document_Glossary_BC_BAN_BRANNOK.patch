@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_BC_BAN_BRANNOK.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_BC_BAN_BRANNOK.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"BC_BAN_BRANNOK_863") != nullptr && AGothicCharacterState::FindByUniqueName(n"BC_BAN_BRANNOK_863").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_BC_BAN_BRANNOK_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_BC_BAN_BRANNOK_Access)) && AGothicCharacterState::FindByUniqueName(n"BC_BAN_BRANNOK_863") != nullptr && AGothicCharacterState::FindByUniqueName(n"BC_BAN_BRANNOK_863").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

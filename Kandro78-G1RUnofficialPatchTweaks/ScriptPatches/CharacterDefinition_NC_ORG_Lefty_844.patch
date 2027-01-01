@@ -1,0 +1,11 @@
+--- a/AI/AIAgent/Human/Config/NC_ORG_Lefty_844/CharacterDefinition_NC_ORG_Lefty_844.as
++++ b/AI/AIAgent/Human/Config/NC_ORG_Lefty_844/CharacterDefinition_NC_ORG_Lefty_844.as
+@@ -24,7 +24,7 @@
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Energy",14);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Ice",18);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Wind",12);
+-    default m_AbilitiesEffect = UGE_Human_ReducedDefeatedTime::StaticClass();
++    default m_AbilitiesEffect = UGE_Human::StaticClass();
+     default AddToInventory(UItKe_Lockpick::StaticClass(), 3, EInventoryTypes::Pouch); 
+     default AddToInventory(UItMi_Orenugget::StaticClass(), 13, EInventoryTypes::Pouch); 
+     default AddToInventory(UItFo_Rice::StaticClass(), 1, EInventoryTypes::MainContainer); 

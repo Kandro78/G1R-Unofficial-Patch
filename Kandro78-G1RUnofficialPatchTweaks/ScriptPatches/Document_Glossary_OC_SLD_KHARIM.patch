@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_SLD_KHARIM.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_SLD_KHARIM.as
+@@ -38,7 +38,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_SLD_KHARIM_729") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_SLD_KHARIM_729").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_SLD_KHARIM_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_SLD_KHARIM_Duel)) && AGothicCharacterState::FindByUniqueName(n"OC_SLD_KHARIM_729") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_SLD_KHARIM_729").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

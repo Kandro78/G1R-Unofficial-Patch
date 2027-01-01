@@ -1,0 +1,60 @@
+--- a/Story/G1R/Conversation/Conversation_NC_KDW_SATURAS_600.as
++++ b/Story/G1R/Conversation/Conversation_NC_KDW_SATURAS_600.as
+@@ -1790,6 +1790,9 @@
+                 if (Saturas != nullptr && !Saturas.IsCloseToCharacter(Lee, 500.0f))
+                     return false;
+                 
++                if (G1R.FireMagesDead != 0)
++                    return false;
++                
+                 return true;
+             }
+             
+@@ -1910,10 +1913,10 @@
+                 Hero.AI.Say(LocText("TEXT_WIP_VOQECXC_20240422_144755"));
+                 DC(int64(0xe6361cb881146547), EConversationDebugInfo::Done);
+                 DC(int64(0x55f4b65ae2ef8662), EConversationDebugInfo::Executing);
+-                Hero.AI.GiveItemToLook(Saturas, UItMs_Focus_01, 1);
++                Hero.AI.GiveItemTo(Saturas, UItMs_Focus_01, 1);
+                 DC(int64(0x55f4b65ae2ef8662), EConversationDebugInfo::Done);
+                 DC(int64(0x55f4b65ae2ef868c), EConversationDebugInfo::Executing);
+-                Hero.RemoveItemFromInventory(UItMs_Focus_01, 1, 0);
++                Saturas.RemoveItemFromInventory(UItMs_Focus_01, 1, 0);
+                 DC(int64(0x55f4b65ae2ef868c), EConversationDebugInfo::Done);
+                 DC(int64(0xe6361cb881146548), EConversationDebugInfo::Executing);
+                 // ... So this is how they feel. Fascinating. Such power. 
+@@ -2710,7 +2713,7 @@
+             void Act()
+             {
+                 DC(int64(0x7c4e575cc133dab9), EConversationDebugInfo::Executing);
+-                if (ensure(IsValid(Lee))) { Lee.ExchangeDailyRoutineToClass(UDailyRoutine_NC_SLD_Lee_700_Damnpast); }
++                if (ensure(IsValid(Lee)) && (Hero == nullptr || !Hero.HasKnowledgeOf(UChoiceLee149223))) { Lee.ExchangeDailyRoutineToClass(UDailyRoutine_NC_SLD_Lee_700_Damnpast); }
+                 DC(int64(0x7c4e575cc133dab9), EConversationDebugInfo::Done);
+                 DC(int64(0x364bea57672e0cb8), EConversationDebugInfo::Executing);
+                 if (ensure(IsValid(Rogue04))) { Rogue04.ExchangeDailyRoutineToClass(UDailyRoutine_NC_ORG_Rogue04_807_Start); }
+@@ -2981,6 +2984,8 @@
+                 // Here - the focus stone from the canyon. 
+                 Hero.AI.Say(LocText("INFO_SATURAS_BRINGFOCUS2_15_01"));
+                 DC(int64(0x8840daf1ff7c202d), EConversationDebugInfo::Done);
++                if (Hero != nullptr && Hero.HasListenedTo(LocText("TEXT_WIP_WZNXFNE_20240508_144632_2785")))
++                {
+                 DC(int64(0xf920f4862ea37c9b), EConversationDebugInfo::Executing);
+                 
+                 // Let me see ... I'm impressed. How did you get past the ...
+@@ -2996,6 +3001,7 @@
+                 // The young Fire Mage? I see. 
+                 Saturas.AI.Say(LocText("TEXT_WIP_IKRDULC_20240508_124611"));
+                 DC(int64(0xf920f4862ea37c9d), EConversationDebugInfo::Done);
++                }
+                 GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH3_TROLLCANYON, Document::UDocumentSegment_CH3_TROLLCANYON_End);
+                 DB(int64(0xfe6cd284cda5ce3d), Quest::NewCamp_NCCHAPTER3_BRINGFOCI_BRINGFOCI_MAP != nullptr && Quest::NewCamp_NCCHAPTER3_BRINGFOCI_BRINGFOCI_MAP.HasBeenStarted());
+                 
+@@ -3427,7 +3433,7 @@
+                 DB(int64(0xf0c9d4e4e04bf683), Hero != nullptr && Hero.IsInConversation());
+                 DB(int64(0x6c528962981d5b0f), Quest::OldCamp_OCCHAPTER4_ESCAPEPLAN != nullptr && !Quest::OldCamp_OCCHAPTER4_ESCAPEPLAN.HasBeenStarted());
+                 
+-                if ((Quest::OldCamp_OCCHAPTER4_ESCAPEPLAN != nullptr && Quest::OldCamp_OCCHAPTER4_ESCAPEPLAN.HasSucceeded()) || ((Quest::OldCamp_OCCHAPTER3_DREAMEDLAND != nullptr && !Quest::OldCamp_OCCHAPTER3_DREAMEDLAND.HasSucceeded() && Quest::OldCamp_OCCHAPTER3_DREAMEDLAND != nullptr && !Quest::OldCamp_OCCHAPTER3_DREAMEDLAND.HasFailed())) || ((OC_GRD_GUARD04_218 != nullptr && OC_GRD_GUARD04_218.IsEveryoneOfThisKindDead() && OC_GRD_GUARD08_223 != nullptr && OC_GRD_GUARD08_223.IsEveryoneOfThisKindDead() && OC_GRD_GUARD25_245 != nullptr && OC_GRD_GUARD25_245.IsEveryoneOfThisKindDead() && Arto != nullptr && Arto.IsEveryoneOfThisKindDead() && Bartholo != nullptr && Bartholo.IsEveryoneOfThisKindDead() && Gomez != nullptr && Gomez.IsEveryoneOfThisKindDead() && Raven != nullptr && Raven.IsEveryoneOfThisKindDead() && Scar != nullptr && Scar.IsEveryoneOfThisKindDead() && Hero != nullptr && Hero.IsInConversation() && Quest::OldCamp_OCCHAPTER4_ESCAPEPLAN != nullptr && !Quest::OldCamp_OCCHAPTER4_ESCAPEPLAN.HasBeenStarted())))
++                if (G1R.WomenSaved != 0 || UP_SyraSparedByChoice(Hero) || (Quest::OldCamp_OCCHAPTER4_ESCAPEPLAN != nullptr && Quest::OldCamp_OCCHAPTER4_ESCAPEPLAN.HasSucceeded()) || ((Quest::OldCamp_OCCHAPTER3_DREAMEDLAND != nullptr && !Quest::OldCamp_OCCHAPTER3_DREAMEDLAND.HasSucceeded() && Quest::OldCamp_OCCHAPTER3_DREAMEDLAND != nullptr && !Quest::OldCamp_OCCHAPTER3_DREAMEDLAND.HasFailed())) || ((OC_GRD_GUARD04_218 != nullptr && OC_GRD_GUARD04_218.IsEveryoneOfThisKindDead() && OC_GRD_GUARD08_223 != nullptr && OC_GRD_GUARD08_223.IsEveryoneOfThisKindDead() && OC_GRD_GUARD25_245 != nullptr && OC_GRD_GUARD25_245.IsEveryoneOfThisKindDead() && Arto != nullptr && Arto.IsEveryoneOfThisKindDead() && Bartholo != nullptr && Bartholo.IsEveryoneOfThisKindDead() && Gomez != nullptr && Gomez.IsEveryoneOfThisKindDead() && Raven != nullptr && Raven.IsEveryoneOfThisKindDead() && Scar != nullptr && Scar.IsEveryoneOfThisKindDead() && Hero != nullptr && Hero.IsInConversation() && Quest::OldCamp_OCCHAPTER4_ESCAPEPLAN != nullptr && !Quest::OldCamp_OCCHAPTER4_ESCAPEPLAN.HasBeenStarted())))
+                 {
+                     
+                 }

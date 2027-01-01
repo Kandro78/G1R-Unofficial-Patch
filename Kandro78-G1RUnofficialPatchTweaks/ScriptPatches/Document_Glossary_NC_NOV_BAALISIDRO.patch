@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_NOV_BAALISIDRO.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_NOV_BAALISIDRO.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_NOV_BAALISIDRO_1333") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_NOV_BAALISIDRO_1333").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_NOV_BAALISIDRO_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_NOV_BAALISIDRO_Dealer) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_NOV_BAALISIDRO_HelpKagan)) && AGothicCharacterState::FindByUniqueName(n"NC_NOV_BAALISIDRO_1333") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_NOV_BAALISIDRO_1333").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

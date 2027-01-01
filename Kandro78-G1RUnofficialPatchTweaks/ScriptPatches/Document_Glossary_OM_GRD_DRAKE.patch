@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OM_GRD_DRAKE.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OM_GRD_DRAKE.as
+@@ -71,7 +71,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OM_GRD_DRAKE_260") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_GRD_DRAKE_260").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_GRD_DRAKE_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_GRD_DRAKE_Beer) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_GRD_DRAKE_Info) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_GRD_DRAKE_NewCamper) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_GRD_DRAKE_Impress)) && AGothicCharacterState::FindByUniqueName(n"OM_GRD_DRAKE_260") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_GRD_DRAKE_260").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

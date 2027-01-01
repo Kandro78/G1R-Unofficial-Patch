@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_BC_BAN_ARLIN.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_BC_BAN_ARLIN.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"BC_BAN_Arlin_852") != nullptr && AGothicCharacterState::FindByUniqueName(n"BC_BAN_Arlin_852").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_BC_BAN_ARLIN_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_BC_BAN_ARLIN_Lockpick) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_BC_BAN_ARLIN_Forgave)) && AGothicCharacterState::FindByUniqueName(n"BC_BAN_Arlin_852") != nullptr && AGothicCharacterState::FindByUniqueName(n"BC_BAN_Arlin_852").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

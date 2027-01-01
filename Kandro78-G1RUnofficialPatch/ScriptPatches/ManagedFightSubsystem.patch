@@ -1,0 +1,15 @@
+--- a/AI/States/FightAI/ManagedFightSubsystem.as
++++ b/AI/States/FightAI/ManagedFightSubsystem.as
+@@ -156,10 +156,10 @@
+         }
+ 
+         // Petty fight is still ongoing
+-        if (IsViableGroup(PettyGroups[GroupIndex]))
++        if (IsViableGroup(Groups[GroupIndex]))
+             return;
+         
+-        PettyGroups.RemoveAt(GroupIndex);
++        Groups.RemoveAt(GroupIndex);
+     }
+ 
+     

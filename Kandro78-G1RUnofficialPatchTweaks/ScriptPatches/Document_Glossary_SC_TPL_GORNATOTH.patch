@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_SC_TPL_GORNATOTH.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_SC_TPL_GORNATOTH.as
+@@ -59,7 +59,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"SC_TPL_GORNATOTH_1402") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_TPL_GORNATOTH_1402").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_TPL_GORNATOTH_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_TPL_GORNATOTH_Armor) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_TPL_GORNATOTH_TeachStats) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_TPL_GORNATOTH_TeachWeapon)) && AGothicCharacterState::FindByUniqueName(n"SC_TPL_GORNATOTH_1402") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_TPL_GORNATOTH_1402").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

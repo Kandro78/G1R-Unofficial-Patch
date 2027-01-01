@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_FM_SFB_SWINEY.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_FM_SFB_SWINEY.as
+@@ -59,7 +59,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"FM_SFB_SWINEY_1037") != nullptr && AGothicCharacterState::FindByUniqueName(n"FM_SFB_SWINEY_1037").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_SFB_SWINEY_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_SFB_SWINEY_Scraper) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_SFB_SWINEY_NotInterested) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_FM_SFB_SWINEY_Interested)) && AGothicCharacterState::FindByUniqueName(n"FM_SFB_SWINEY_1037") != nullptr && AGothicCharacterState::FindByUniqueName(n"FM_SFB_SWINEY_1037").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

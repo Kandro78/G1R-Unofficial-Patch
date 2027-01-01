@@ -1,0 +1,11 @@
+--- a/AI/AIAgent/Human/Config/NC_BAU_Malon_930/CharacterDefinition_NC_BAU_Malon_930.as
++++ b/AI/AIAgent/Human/Config/NC_BAU_Malon_930/CharacterDefinition_NC_BAU_Malon_930.as
+@@ -24,7 +24,7 @@
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Energy",0);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Ice",0);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Wind",0);
+-    default m_AbilitiesEffect = UGE_Human_ReducedDefeatedTime::StaticClass();
++    default m_AbilitiesEffect = UGE_Human::StaticClass();
+     default AddToInventory(UItFo_Rice::StaticClass(), 3, EInventoryTypes::MainContainer); 
+     default AddToInventory(UItMi_Stuff_Plate_01::StaticClass(), 1, EInventoryTypes::MainContainer); 
+     default AddToInventory(UItMw_1H_Axe_Sickle_01::StaticClass(), 1, EInventoryTypes::MeleeSlot); 

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_SC_TPL_GORNADUN.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_SC_TPL_GORNADUN.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"SC_TPL_GORNADUN_1411") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_TPL_GORNADUN_1411").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_TPL_GORNADUN_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_TPL_GORNADUN_Beated)) && AGothicCharacterState::FindByUniqueName(n"SC_TPL_GORNADUN_1411") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_TPL_GORNADUN_1411").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

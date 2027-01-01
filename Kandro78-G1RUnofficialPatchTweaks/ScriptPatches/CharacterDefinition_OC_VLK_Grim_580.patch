@@ -1,0 +1,11 @@
+--- a/AI/AIAgent/Human/Config/OC_VLK_Grim_580/CharacterDefinition_OC_VLK_Grim_580.as
++++ b/AI/AIAgent/Human/Config/OC_VLK_Grim_580/CharacterDefinition_OC_VLK_Grim_580.as
+@@ -24,7 +24,7 @@
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Energy",0);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Ice",0);
+     default SetAttributeValue("AttributeSet_Armor.Resistance_Wind",0);
+-    default m_AbilitiesEffect = UGE_Human_ReducedDefeatedTime::StaticClass();
++    default m_AbilitiesEffect = UGE_Human::StaticClass();
+     default AddToInventory(UItMw_1H_Mace_Club_01::StaticClass(), 1, EInventoryTypes::MeleeSlot); 
+     default AddToInventory(UItFo_Potion_Water_01::StaticClass(), 1, EInventoryTypes::MainContainer); 
+     default AddToInventory(UItMw_1H_Torch::StaticClass(), 1, EInventoryTypes::TorchSlot); 

@@ -1,0 +1,12 @@
+--- a/Story/G1R/Conversation/Conversation_NC_SLD_TORLOF_737.as
++++ b/Story/G1R/Conversation/Conversation_NC_SLD_TORLOF_737.as
+@@ -413,9 +413,6 @@
+                 if (Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None))
+                     return true;
+                 
+-                if (Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_Human_NewCamp_Rogue))
+-                    return true;
+-                
+                 return false;
+             }
+             

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_BAU_HORATIO.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_BAU_HORATIO.as
+@@ -83,7 +83,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_BAU_HORATIO_901") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_BAU_HORATIO_901").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_HORATIO_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_HORATIO_Ignore) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_HORATIO_HateRiceLord) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_HORATIO_Teacher) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_HORATIO_Reason) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_HORATIO_Learning)) && AGothicCharacterState::FindByUniqueName(n"NC_BAU_HORATIO_901") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_BAU_HORATIO_901").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

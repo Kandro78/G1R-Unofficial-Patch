@@ -1,0 +1,29 @@
+--- a/Story/G1R/Conversation/Conversation_OC_ORG_MORDRAG_826.as
++++ b/Story/G1R/Conversation/Conversation_OC_ORG_MORDRAG_826.as
+@@ -772,7 +772,7 @@
+                     DB(int64(0x51c1a02622cc9d07), Quest::NewCamp_NCCHAPTER1_JOINNC != nullptr && !Quest::NewCamp_NCCHAPTER1_JOINNC.HasBeenStarted());
+                 }
+                 
+-                return Quest::NewCamp_NCCHAPTER1_JOINNC != nullptr && !Quest::NewCamp_NCCHAPTER1_JOINNC.HasBeenStarted();
++                return Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None);
+             }
+             
+             UFUNCTION(BlueprintOverride)
+@@ -794,7 +794,7 @@
+                 DC(int64(0x6529242ba425b956), EConversationDebugInfo::Done);
+                 DB(int64(0x51c1a02622cc9d0d), Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None));
+                 
+-                if (Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None))
++                if (Hero != nullptr && Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None) && !Quest::NewCamp_NCCHAPTER1_JOINNC.HasBeenStarted())
+                 {
+                     DC(int64(0x6529242ba425b952), EConversationDebugInfo::Executing);
+                     Quest::NewCamp_NCCHAPTER1_JOINNC.StartQuest();
+@@ -933,8 +933,6 @@
+                 if (Hero != nullptr && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None))
+                     return false;
+                 
+-                if (Quest::NewCamp_NCCHAPTER1_JOINNC != nullptr && Quest::NewCamp_NCCHAPTER1_JOINNC.HasBeenStarted())
+-                    return false;
+                 
+                 return true;
+             }

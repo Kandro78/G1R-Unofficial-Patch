@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_BC_BAN_TORIK.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_BC_BAN_TORIK.as
+@@ -23,7 +23,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"BC_BAN_TORIK_864") != nullptr && AGothicCharacterState::FindByUniqueName(n"BC_BAN_TORIK_864").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_BC_BAN_TORIK_Introduction_Trader)) && AGothicCharacterState::FindByUniqueName(n"BC_BAN_TORIK_864") != nullptr && AGothicCharacterState::FindByUniqueName(n"BC_BAN_TORIK_864").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

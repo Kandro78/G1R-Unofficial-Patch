@@ -1,0 +1,39 @@
+--- a/Story/G1R/Conversation/Conversation_OC_STT_DIEGO.as
++++ b/Story/G1R/Conversation/Conversation_OC_STT_DIEGO.as
+@@ -2684,7 +2684,7 @@
+                 if (Hero != nullptr && !Hero.IsTrulyPartOfGuild(GameplayTag::Guild_None))
+                     return false;
+                 
+-                if (/* Skip: is_equal_to */ false)
++                if (G1R.Diego_GomezAudience != 0)
+                     return false;
+                 
+                 if (Quest::OldCamp_OCCHAPTER1_JOINOC != nullptr && !Quest::OldCamp_OCCHAPTER1_JOINOC.IsRunning())
+@@ -2908,7 +2908,8 @@
+                         G1R.Points_OC -= 5;
+                         DC(int64(0x3324a0310d7500fc), EConversationDebugInfo::Done);
+                     }
+-                    DB(int64(0x7fbf89a2314419f5), Quest::OldCamp_OCCHAPTER1_FISKNEWDEALER != nullptr && Quest::OldCamp_OCCHAPTER1_FISKNEWDEALER.HasSucceeded());
++                }
++                DB(int64(0x7fbf89a2314419f5), Quest::OldCamp_OCCHAPTER1_FISKNEWDEALER != nullptr && Quest::OldCamp_OCCHAPTER1_FISKNEWDEALER.HasSucceeded());
+                     DB(int64(0xc456dc2d6f89f6ab), G1R.MordragKO_StayAtNC != 0);
+                     DB(int64(0xc456dc2d6f89f6aa), G1R.MordragKO_Exiled != 0);
+                     
+@@ -2922,14 +2923,15 @@
+                         G1R.Points_OC += 5;
+                         DC(int64(0x3324a0310d7500ef), EConversationDebugInfo::Done);
+                     }
+-                    else if ((G1R.MordragKO_StayAtNC != 0) || (G1R.MordragKO_Exiled != 0))
++                else if ((G1R.MordragKO_StayAtNC != 0 || G1R.MordragKO_Exiled != 0)
++                    && (Quest::OldCamp_OCCHAPTER1_MORDRAGKO == nullptr
++                        || (!Quest::OldCamp_OCCHAPTER1_MORDRAGKO.IsRunning() && !Quest::OldCamp_OCCHAPTER1_MORDRAGKO.HasSucceeded())))
+                     {
+                         DC(int64(0x7fbf89a2314419f9), EConversationDebugInfo::Executing);
+                         // Last but not least, Fisk said you're an idiot. I'm ...
+                         Diego.AI.Say(LocText("INFO_DIEGO_JOINANALYZE_FISK_11_02"));
+                         DC(int64(0x7fbf89a2314419f9), EConversationDebugInfo::Done);
+                     }
+-                }
+                 DB(int64(0x7fbf89a2314419fb), G1R.Points_OC > 15);
+                 DB(int64(0x7fbf89a231441a05), G1R.Points_OC > 10);
+                 DB(int64(0x7fbf89a231441a07), G1R.Points_OC >= 0);

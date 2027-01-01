@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_ROSCOE.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_ROSCOE.as
+@@ -41,7 +41,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_ORG_ROSCOE_840") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_ROSCOE_840").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_ROSCOE_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_ROSCOE_Permission)) && AGothicCharacterState::FindByUniqueName(n"NC_ORG_ROSCOE_840") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_ROSCOE_840").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

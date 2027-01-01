@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_ORG_MORDRAG.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_ORG_MORDRAG.as
+@@ -83,7 +83,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_ORG_MORDRAG_826") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_ORG_MORDRAG_826").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_ORG_MORDRAG_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_ORG_MORDRAG_Dealer) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_ORG_MORDRAG_Courier) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_ORG_MORDRAG_Guide) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_ORG_MORDRAG_NewCamp) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_ORG_MORDRAG_MordragKO)) && AGothicCharacterState::FindByUniqueName(n"OC_ORG_MORDRAG_826") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_ORG_MORDRAG_826").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

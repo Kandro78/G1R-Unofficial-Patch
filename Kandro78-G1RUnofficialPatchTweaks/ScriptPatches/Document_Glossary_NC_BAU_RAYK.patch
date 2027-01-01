@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_BAU_RAYK.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_BAU_RAYK.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_BAU_RAYK_941") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_BAU_RAYK_941").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_RAYK_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_RAYK_Useful) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_BAU_RAYK_Backstory)) && AGothicCharacterState::FindByUniqueName(n"NC_BAU_RAYK_941") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_BAU_RAYK_941").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

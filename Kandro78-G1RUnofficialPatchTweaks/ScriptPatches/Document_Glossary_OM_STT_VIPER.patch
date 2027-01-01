@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OM_STT_VIPER.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OM_STT_VIPER.as
+@@ -35,7 +35,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OM_STT_VIPER_302") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_STT_VIPER_302").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_STT_VIPER_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OM_STT_VIPER_Trader)) && AGothicCharacterState::FindByUniqueName(n"OM_STT_VIPER_302") != nullptr && AGothicCharacterState::FindByUniqueName(n"OM_STT_VIPER_302").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

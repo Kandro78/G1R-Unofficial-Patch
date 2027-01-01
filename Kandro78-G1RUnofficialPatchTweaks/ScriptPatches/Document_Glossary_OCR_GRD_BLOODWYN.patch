@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OCR_GRD_BLOODWYN.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OCR_GRD_BLOODWYN.as
+@@ -60,7 +60,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OCR_GRD_BLOODWYN_233") != nullptr && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_BLOODWYN_233").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OCR_GRD_BLOODWYN_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OCR_GRD_BLOODWYN_Pay) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OCR_GRD_BLOODWYN_Ignore) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OCR_GRD_BLOODWYN_AfterFireMages)) && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_BLOODWYN_233") != nullptr && AGothicCharacterState::FindByUniqueName(n"OCR_GRD_BLOODWYN_233").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

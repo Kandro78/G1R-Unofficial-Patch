@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OW_OWR_TOCHURNAGG.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OW_OWR_TOCHURNAGG.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OW_OWR_TOCHURNAGG_2403") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OWR_TOCHURNAGG_2403").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OWR_TOCHURNAGG_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OWR_TOCHURNAGG_Discussion) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OW_OWR_TOCHURNAGG_Fury)) && AGothicCharacterState::FindByUniqueName(n"OW_OWR_TOCHURNAGG_2403") != nullptr && AGothicCharacterState::FindByUniqueName(n"OW_OWR_TOCHURNAGG_2403").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_OC_VLK_DUSTY.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_OC_VLK_DUSTY.as
+@@ -47,7 +47,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"OC_VLK_DUSTY_524") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_VLK_DUSTY_524").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_VLK_DUSTY_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_VLK_DUSTY_Escape) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_OC_VLK_DUSTY_SwampCamp)) && AGothicCharacterState::FindByUniqueName(n"OC_VLK_DUSTY_524") != nullptr && AGothicCharacterState::FindByUniqueName(n"OC_VLK_DUSTY_524").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

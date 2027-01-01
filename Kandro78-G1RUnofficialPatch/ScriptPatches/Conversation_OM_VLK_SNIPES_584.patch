@@ -1,0 +1,22 @@
+--- a/Story/G1R/Conversation/Conversation_OM_VLK_SNIPES_584.as
++++ b/Story/G1R/Conversation/Conversation_OM_VLK_SNIPES_584.as
+@@ -171,7 +171,8 @@
+                 if (Quest::OldMine_OMCHAPTER2_SNIPESDEAL != nullptr && !Quest::OldMine_OMCHAPTER2_SNIPESDEAL.IsRunning())
+                     return false;
+                 
+-                if (Aaron != nullptr && !Aaron.HasAssignedDailyRoutine(UDailyRoutine_OM_GRD_Aaron_262_Trick))
++                if (Aaron != nullptr && !Aaron.HasAssignedDailyRoutine(UDailyRoutine_OM_GRD_Aaron_262_Trick)
++                    && (Quest::OldMine_OMCHAPTER2_SNIPESDEAL_SNIPESDEAL_OBJ_LURE == nullptr || !Quest::OldMine_OMCHAPTER2_SNIPESDEAL_SNIPESDEAL_OBJ_LURE.HasSucceeded()))
+                     return false;
+                 
+                 return true;
+@@ -208,7 +209,8 @@
+                 Quest::OldMine_OMCHAPTER2_SNIPESDEAL_SNIPESDEAL_OBJ_ORE.SucceedQuest();
+                 DC(int64(0x767ee3c694514ce9), EConversationDebugInfo::Done);
+                 DC(int64(0x42386345169991f4), EConversationDebugInfo::Executing);
+-                Quest::OldMine_OMCHAPTER2_SNIPESDEAL_SNIPESDEAL_OBJ_BUYKEY.StartQuest();
++                if (Snipes != nullptr && Snipes.HasItem(UItKe_Om_02, 1, 1))
++                    Quest::OldMine_OMCHAPTER2_SNIPESDEAL_SNIPESDEAL_OBJ_BUYKEY.StartQuest();
+                 DC(int64(0x42386345169991f4), EConversationDebugInfo::Done);
+             }
+         }

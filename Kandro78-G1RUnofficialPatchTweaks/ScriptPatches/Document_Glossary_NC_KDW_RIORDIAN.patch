@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_KDW_RIORDIAN.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_KDW_RIORDIAN.as
+@@ -59,7 +59,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_KDW_RIORDIAN_605") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_KDW_RIORDIAN_605").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_KDW_RIORDIAN_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_KDW_RIORDIAN_Dealer) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_KDW_RIORDIAN_Heal) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_KDW_RIORDIAN_Teacher)) && AGothicCharacterState::FindByUniqueName(n"NC_KDW_RIORDIAN_605") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_KDW_RIORDIAN_605").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

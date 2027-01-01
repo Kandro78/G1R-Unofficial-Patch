@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_DRAX.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_NC_ORG_DRAX.as
+@@ -23,7 +23,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"NC_ORG_DRAX_819") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_DRAX_819").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_NC_ORG_DRAX_Introduction_Teacher)) && AGothicCharacterState::FindByUniqueName(n"NC_ORG_DRAX_819") != nullptr && AGothicCharacterState::FindByUniqueName(n"NC_ORG_DRAX_819").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)

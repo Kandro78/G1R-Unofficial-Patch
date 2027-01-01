@@ -1,0 +1,11 @@
+--- a/Story/G1R/Document/Misc/Document_Glossary_SC_GUR_BAALCADAR.as
++++ b/Story/G1R/Document/Misc/Document_Glossary_SC_GUR_BAALCADAR.as
+@@ -83,7 +83,7 @@
+             UFUNCTION(BlueprintOverride)
+             bool PassesUnlockConditions(const AGothicCharacterState Reader) const
+             {
+-                return AGothicCharacterState::FindByUniqueName(n"SC_GUR_BAALCADAR_1208") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_GUR_BAALCADAR_1208").IsEveryoneOfThisKindDead();
++                return (UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_GUR_BAALCADAR_Introduction) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_GUR_BAALCADAR_Ignore) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_GUR_BAALCADAR_Impress) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_GUR_BAALCADAR_TeacherInscription) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_GUR_BAALCADAR_TeacherMana) || UDocument::IsSegmentUnlockedByReader(Reader, UDocumentSegment_Glossary_SC_GUR_BAALCADAR_Dealer)) && AGothicCharacterState::FindByUniqueName(n"SC_GUR_BAALCADAR_1208") != nullptr && AGothicCharacterState::FindByUniqueName(n"SC_GUR_BAALCADAR_1208").IsEveryoneOfThisKindDead();
+             }
+             
+             UFUNCTION(BlueprintOverride)
