@@ -18,21 +18,14 @@
              }
              
              UFUNCTION(BlueprintOverride)
-@@ -3725,7 +3725,7 @@
+@@ -3721,6 +3721,10 @@
+                 Quest::OldCamp_OCCHAPTER5_FORGEDRIVALRIES_3_FORGEDRIVALRIES_3_OBJ_FREESTONE.SucceedQuest();
+                 DC(int64(0x5b382f0eb9de5433), EConversationDebugInfo::Done);
+                 DB(int64(0x8a1f86bb7cf2c4c2), G1R.ForgedRivalries3_StoneKnowsDarrionAccept != 0);
++                if (G1R.ForgedRivalries3_StoneKnowsDarrionAccept != 0)
++                    Stone.ExchangeDailyRoutineToClass(UDailyRoutine_OCR_GRD_Stone_219_ScNew);
++                else
++                    Stone.ExchangeDailyRoutineToClass(UDailyRoutine_OCR_GRD_Stone_219_NcNew);
+                 
                  if (G1R.ForgedRivalries3_StoneKnowsDarrionAccept != 0)
                  {
-                     GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH5_FORGEDRIVALRIES_3, Document::UDocumentSegment_CH5_FORGEDRIVALRIES_3_FreeSC);
--                    Print("Skipped Stone.ExchangeDailyRoutineToClass(UGoToAlongFreepoints_SC)");
-+                    Stone.ExchangeDailyRoutineToClass(UDailyRoutine_OCR_GRD_Stone_219_ScNew);
-                     DC(int64(0x8a1f86bb7cf2c4f9), EConversationDebugInfo::Executing);
-                     if (ensure(IsValid(SC_NOV_NOVICE09_1316))) { SC_NOV_NOVICE09_1316.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Novice09_1316_ScNew); }
-                     DC(int64(0x8a1f86bb7cf2c4f9), EConversationDebugInfo::Done);
-@@ -3739,7 +3739,7 @@
-                 else
-                 {
-                     GetCharacter(n"Hero").UnlockDocumentSegment(Document::UDocument_CH5_FORGEDRIVALRIES_3, Document::UDocumentSegment_CH5_FORGEDRIVALRIES_3_FreeNC);
--                    Print("Skipped Stone.ExchangeDailyRoutineToClass(UGoToAlongFreepoints_NC)");
-+                    Stone.ExchangeDailyRoutineToClass(UDailyRoutine_OCR_GRD_Stone_219_NcNew);
-                     DC(int64(0xa202d7f962cedb95), EConversationDebugInfo::Executing);
-                     Stone.SetTrueGuild(UGE_Guild_Human_NewCamp_Scraper);
-                     DC(int64(0xa202d7f962cedb95), EConversationDebugInfo::Done);

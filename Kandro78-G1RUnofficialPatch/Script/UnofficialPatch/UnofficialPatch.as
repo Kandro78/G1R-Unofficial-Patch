@@ -38,6 +38,9 @@ bool UP_SyraSparedByChoice(const AGothicCharacterState Hero)
 // the book page entry blueprint's own function "Set Image" (W_AnimatedBook_Page_Content)
 delegate void FUPSetBookImage(UTexture2D Image, FLinearColor Tint);
 
+// UEnhancedInputLocalPlayerSubsystem.GetUserSettings, which the script API leaves out
+delegate UEnhancedInputUserSettings FUPGetInputSettings();
+
 // repairs that need the loaded world (party members, doors, the hero's skills)
 class UUPWorldRepairs : UGothicModExt_WorldSubsystem
 {
@@ -55,6 +58,7 @@ class UUPWorldRepairs : UGothicModExt_WorldSubsystem
         MakeGomezMortal();
         RemoveStoneFromParty();
         RestoreYardGuards();
+        RestoreTyonListeners();
         StopMudEscortTalk();
         RestoreStoneSharpening();
         ReturnMelvinToSermons();
@@ -72,7 +76,9 @@ class UUPWorldRepairs : UGothicModExt_WorldSubsystem
         System::SetTimer(this, n"RecoverUluTalisman", 10.0, true);
         System::SetTimer(this, n"EndFallenSkeletons", 3.0, true);
         System::SetTimer(this, n"RepairBookPages", 0.5, true);
+        System::SetTimer(this, n"RestoreJumpKey", 5.0, false);
         bStoneTunnelOpen = false;
+        NudgedLevel = -1;
         System::SetTimer(this, n"OpenStoneTunnel", 2.0, true);
     }
 
@@ -125,9 +131,60 @@ class UUPWorldRepairs : UGothicModExt_WorldSubsystem
         }
     }
 
+    // Binding Space to Dodge's empty second slot and then "Reset" leaves Jump and the hidden FlyStart without a
+    // key for good (game 1.1, Steam thread 562547345756011701); the game's own reset does not bring them back.
+    UFUNCTION()
+    void RestoreJumpKey()
+    {
+        ULocalPlayerSubsystem input = Subsystem::GetLocalPlayerSubsystemFromPlayerController(Gameplay::GetPlayerController(0), UEnhancedInputLocalPlayerSubsystem::StaticClass());
+        if (input == nullptr)
+            return;
+        FUPGetInputSettings get;
+        get.BindUFunction(input, n"GetUserSettings");
+        UEnhancedInputUserSettings settings = get.IsBound() ? get.Execute() : nullptr;
+        if (settings == nullptr)
+            return;
+        bool jump = ResetUnboundKey(settings, "IMC_Traversal_KBM", n"Jump");
+        bool fly = ResetUnboundKey(settings, "IMC_StartFly_KBM", n"FlyStart");
+        if (jump || fly)
+        {
+            settings.ApplySettings();
+            settings.SaveSettings();
+        }
+    }
+
+    bool ResetUnboundKey(UEnhancedInputUserSettings Settings, FString Context, FName Row)
+    {
+        UInputMappingContext imc = FAssetPreload::BlockingLoad(TSoftObjectPtr<UInputMappingContext>(FName("/Game/Inputs/Mappings/" + Context + "." + Context)));
+        // the settings only know the rows of a registered context, and in a loaded game that is just the quick save keys
+        if (imc == nullptr || (!Settings.IsMappingContextRegistered(imc) && !Settings.RegisterInputMappingContext(imc)))
+            return false;
+        UEnhancedPlayerMappableKeyProfile profile = Settings.GetCurrentKeyProfile();
+        if (profile == nullptr || !profile.GetPlayerMappingRows().Contains(Row))
+            return false;
+        TArray<FKey> keys;
+        profile.GetMappedKeysInRow(Row, keys);
+        for (FKey key : keys)
+        {
+            if (!key.KeyName.IsNone())
+                return false; // any key at all is the player's choice
+        }
+        FMapPlayerKeyArgs args;
+        args.MappingName = Row;
+        args.Slot = EPlayerMappableKeySlot::First;
+        FGameplayTagContainer refused;
+        Settings.UnMapPlayerKey(args, refused); // back to the context's own key
+        return refused.IsEmpty();
+    }
+
     // The game raises the level by one per experience gain (exe 1.1), so a reward worth two levels leaves
     // the hero a level and its 10 learning points behind until he earns experience again. An empty gain
-    // makes the game check once more.
+    // makes the game check once more. Each state gets one: the game stops at level 36
+    // (AttributeSet_LevelProgression.MaxLevel), and a hero there would otherwise get one every second.
+    int NudgedLevel = -1;
+    int NudgedXp = -1;
+    int EmptyGains = 0;
+
     UFUNCTION()
     void FinishLevelUps()
     {
@@ -139,9 +196,14 @@ class UUPWorldRepairs : UGothicModExt_WorldSubsystem
         UDifficultyManager difficulty = UDifficultyManager::Get();
         if (difficulty != nullptr && difficulty.GetProgressionDifficultySettings() != nullptr)
             factor = difficulty.GetProgressionDifficultySettings().GetLevelUpXPMultiplier();
-        int next = Math::RoundToInt(hero.GetLevelAttribute()) + 1;
-        if (int(hero.GetExperienceAttribute()) >= int(world.ExperienceRequiredForLevel(next) * factor))
-            hero.GiveExperience(0);
+        int level = Math::RoundToInt(hero.GetLevelAttribute());
+        int xp = int(hero.GetExperienceAttribute());
+        if (xp < int(world.ExperienceRequiredForLevel(level + 1) * factor) || (level == NudgedLevel && xp == NudgedXp))
+            return;
+        NudgedLevel = level;
+        NudgedXp = xp;
+        EmptyGains++;
+        hero.GiveExperience(0);
     }
 
     // Thorus has one routine: 08:00 to 22:00 at the castle gate. Players report him gone from there for days,
@@ -290,6 +352,24 @@ class UUPWorldRepairs : UGothicModExt_WorldSubsystem
 
     // the guards and Bartholo told to wait in the castle yard for the Fire Mages were never sent back
     // after the massacre (FireMagesCinematic skips them); three of them stood there for the rest of the game
+    // Cor Angar's talk has novices 16, 24 and 43 listen to Baal Tyon all day. The camp split moves Tyon to
+    // Cor Kalom's camp and leaves them listening to his empty spot (tracker 119).
+    void RestoreTyonListeners()
+    {
+        AGothicCharacterState tyon = FCharacterUniqueName(n"SC_GUR_BaalTyon_1210").CharacterState;
+        if (tyon == nullptr || !tyon.HasAssignedDailyRoutine(UDailyRoutine_SC_GUR_BaalTyon_1210_CampDivided))
+            return;
+        AGothicCharacterState nov16 = FCharacterUniqueName(n"SC_NOV_Novice16_1323").CharacterState;
+        if (nov16 != nullptr && nov16.HasAssignedDailyRoutine(UDailyRoutine_SC_NOV_Novice16_1323_AfterTalkingToAngar))
+            nov16.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Novice16_1323_Start);
+        AGothicCharacterState nov24 = FCharacterUniqueName(n"SC_NOV_Novice24_1335").CharacterState;
+        if (nov24 != nullptr && nov24.HasAssignedDailyRoutine(UDailyRoutine_SC_NOV_Novice24_1335_AfterTalkingToAngar))
+            nov24.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Novice24_1335_Start);
+        AGothicCharacterState nov43 = FCharacterUniqueName(n"SC_NOV_Novice43_1355").CharacterState;
+        if (nov43 != nullptr && nov43.HasAssignedDailyRoutine(UDailyRoutine_SC_NOV_Novice43_1355_AfterTalkingToAngar))
+            nov43.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Novice43_1355_Start);
+    }
+
     void RestoreYardGuards()
     {
         if (G1R::UStoryG1R::Get().FireMagesDead != 1)
@@ -458,7 +538,7 @@ class UUPWorldRepairs : UGothicModExt_WorldSubsystem
         lee.ExchangeDailyRoutineToClass(UDailyRoutine_NC_SLD_Lee_700_Damnpast);
     }
 
-    // only Lee's beer talk sends him home from the dam, and it hides once started (Zefir015, Workshop/Nexus PM):
+    // only Lee's beer talk sends him home from the dam, and it hides once started (report by Zefir015):
     // if he is still on Damnpast after that, or Saturas' talk after the massacre sent him back, return him home
     void SendLeeHomeFromDam()
     {

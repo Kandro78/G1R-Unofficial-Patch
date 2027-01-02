@@ -118,13 +118,16 @@ FIXES = [
     },
     {
         "id": "stone-routine",
+        # Added as a branch of its own above the game's if, whose two "Print(Skipped ...)" lines stay: New Balance
+        # replaces those lines, and its patch fails when a line near them differs (shared/compat/check.py).
         "desc": "Stone goes to the camp he agreed to after the escort instead of following forever",
         "edits": [
             (CONV + "Conversation_OCR_GRD_STONE_219.as",
-             "                    Print(\"Skipped Stone.ExchangeDailyRoutineToClass(UGoToAlongFreepoints_SC)\");\n",
-             "                    Stone.ExchangeDailyRoutineToClass(UDailyRoutine_OCR_GRD_Stone_219_ScNew);\n"),
-            (CONV + "Conversation_OCR_GRD_STONE_219.as",
-             "                    Print(\"Skipped Stone.ExchangeDailyRoutineToClass(UGoToAlongFreepoints_NC)\");\n",
+             "                DB(int64(0x8a1f86bb7cf2c4c2), G1R.ForgedRivalries3_StoneKnowsDarrionAccept != 0);\n",
+             "                DB(int64(0x8a1f86bb7cf2c4c2), G1R.ForgedRivalries3_StoneKnowsDarrionAccept != 0);\n"
+             "                if (G1R.ForgedRivalries3_StoneKnowsDarrionAccept != 0)\n"
+             "                    Stone.ExchangeDailyRoutineToClass(UDailyRoutine_OCR_GRD_Stone_219_ScNew);\n"
+             "                else\n"
              "                    Stone.ExchangeDailyRoutineToClass(UDailyRoutine_OCR_GRD_Stone_219_NcNew);\n"),
         ],
     },
@@ -1551,6 +1554,42 @@ TWEAKS.append({
                   "NC_BAU_Malon_930", "NC_ORG_Lefty_844", "NC_ORG_Shrike_842", "UL_ORG_Jacko_862", "UL_ORG_Renyu_860",
                   "UL_ORG_Blackmailer_888", "UL_ORG_Rogue01_1501", "UL_ORG_Rogue03_1503")],
 })
+
+# --- 1.0.40: friends who watch the hero transform remember it ---
+FIXES += [
+    {
+        "id": "transformation-witnessed",
+        "desc": "Friends who watch the hero turn into a creature no longer attack him for it",
+        # The game's rule spares friends who saw the transformation in the last 10 minutes, but nothing ever
+        # stored that they saw it: UAIEventResponse_MemorizeWitnessedTransformation was used nowhere
+        # (Shifroval's list 37).
+        "edits": [
+            ("AI\\AssessmentResponseSystem\\AssessmentResponseModules\\Submodules\\AIARM_SpellEffects.as",
+             "        .Then(UAIEventResponse_VoiceReaction(GameplayTag::Sound_Voice_Reaction_General_Surprise_Magic_Friendly, EPerceptionCharacterType::SensedCharacter));",
+             "        .Then(UAIEventResponse_MemorizeWitnessedTransformation())\n"
+             "        .Then(UAIEventResponse_VoiceReaction(GameplayTag::Sound_Voice_Reaction_General_Surprise_Magic_Friendly, EPerceptionCharacterType::SensedCharacter));"),
+        ],
+    },
+]
+
+# --- 1.0.40: Baal Tyon's listeners stop listening to an empty spot (tracker 119) ---
+# Cor Angar's talk puts novices 16, 24 and 43 on an all-day Listen at Tyon's preaching spot; the camp split
+# moves Tyon to Cor Kalom's camp and nothing gives them their day back (save repair: RestoreTyonListeners)
+FIXES += [
+    {
+        "id": "tyon-listeners-after-split",
+        "desc": "When Baal Tyon leaves with Cor Kalom, his three listeners go back to their normal day",
+        "edits": [(
+            SF,
+            "        FCharacterUniqueName(n\"SC_GUR_BaalTyon_1210\").NPCState.SetTrueGuild(UGE_Guild_Human_SwampCamp_Kalomnist_Guru);\n    }\n",
+            "        FCharacterUniqueName(n\"SC_GUR_BaalTyon_1210\").NPCState.SetTrueGuild(UGE_Guild_Human_SwampCamp_Kalomnist_Guru);\n    }\n"
+            + "".join(
+                "    if(IsValid(FCharacterUniqueName(n\"SC_NOV_%s\").NPCState) && FCharacterUniqueName(n\"SC_NOV_%s\").NPCState.HasAssignedDailyRoutine(UDailyRoutine_SC_NOV_%s_AfterTalkingToAngar))\n"
+                "        FCharacterUniqueName(n\"SC_NOV_%s\").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_%s_Start::StaticClass());\n" % ((n,) * 5)
+                for n in ("Novice16_1323", "Novice24_1335", "Novice43_1355")),
+        )],
+    },
+]
 
 # Text corrections: {text key as the game's scripts write it: (comment, {language: corrected text})}.
 # make-patches.py writes them to the patch's Story/Conversation/text/fixes.textdb.yaml together with the game's

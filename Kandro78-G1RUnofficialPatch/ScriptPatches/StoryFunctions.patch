@@ -31,7 +31,20 @@
  
  }
  
-@@ -1308,6 +1312,20 @@
+@@ -1082,6 +1086,12 @@
+         FCharacterUniqueName(n"SC_GUR_BaalTyon_1210").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_SC_GUR_BaalTyon_1210_CampDivided::StaticClass());
+         FCharacterUniqueName(n"SC_GUR_BaalTyon_1210").NPCState.SetTrueGuild(UGE_Guild_Human_SwampCamp_Kalomnist_Guru);
+     }
++    if(IsValid(FCharacterUniqueName(n"SC_NOV_Novice16_1323").NPCState) && FCharacterUniqueName(n"SC_NOV_Novice16_1323").NPCState.HasAssignedDailyRoutine(UDailyRoutine_SC_NOV_Novice16_1323_AfterTalkingToAngar))
++        FCharacterUniqueName(n"SC_NOV_Novice16_1323").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Novice16_1323_Start::StaticClass());
++    if(IsValid(FCharacterUniqueName(n"SC_NOV_Novice24_1335").NPCState) && FCharacterUniqueName(n"SC_NOV_Novice24_1335").NPCState.HasAssignedDailyRoutine(UDailyRoutine_SC_NOV_Novice24_1335_AfterTalkingToAngar))
++        FCharacterUniqueName(n"SC_NOV_Novice24_1335").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Novice24_1335_Start::StaticClass());
++    if(IsValid(FCharacterUniqueName(n"SC_NOV_Novice43_1355").NPCState) && FCharacterUniqueName(n"SC_NOV_Novice43_1355").NPCState.HasAssignedDailyRoutine(UDailyRoutine_SC_NOV_Novice43_1355_AfterTalkingToAngar))
++        FCharacterUniqueName(n"SC_NOV_Novice43_1355").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_SC_NOV_Novice43_1355_Start::StaticClass());
+     if(IsValid(FCharacterUniqueName(n"SC_GUR_BaalOrun_1209").NPCState))
+     {
+         FCharacterUniqueName(n"SC_GUR_BaalOrun_1209").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_SC_GUR_BaalOrun_1209_CampDivided::StaticClass());
+@@ -1308,6 +1318,20 @@
      if(IsValid(FCharacterUniqueName(n"OC_ORG_Mordrag_826").NPCState))
          FCharacterUniqueName(n"OC_ORG_Mordrag_826").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_OC_ORG_Mordrag_826_AfterBeated::StaticClass());
  
@@ -52,7 +65,7 @@
      if(IsValid(FCharacterUniqueName(n"OC_KDF_Milten").NPCState))
      {
          FCharacterUniqueName(n"OC_KDF_Milten").NPCState.SetTrueGuild(UGE_Guild_None);
-@@ -1556,6 +1574,7 @@
+@@ -1556,6 +1580,7 @@
      {
          FCharacterUniqueName(n"NC_SLD_Gorn_699").NPCState.ExchangeDailyRoutineToClass(UDailyRoutine_NC_SLD_Gorn_699_Followtofmc::StaticClass());
          FCharacterUniqueName(n"NC_SLD_Gorn_699").NPCState.JoinPartyOf(FCharacterUniqueName(n"Hero").CharacterState);

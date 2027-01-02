@@ -1,0 +1,10 @@
+--- a/AI/AssessmentResponseSystem/AssessmentResponseModules/Submodules/AIARM_SpellEffects.as
++++ b/AI/AssessmentResponseSystem/AssessmentResponseModules/Submodules/AIARM_SpellEffects.as
+@@ -140,6 +140,7 @@
+         .RequireTrue(
+             Assessed::SensedIsFriendly
+         )
++        .Then(UAIEventResponse_MemorizeWitnessedTransformation())
+         .Then(UAIEventResponse_VoiceReaction(GameplayTag::Sound_Voice_Reaction_General_Surprise_Magic_Friendly, EPerceptionCharacterType::SensedCharacter));
+     
+     default Rules.Add(GameplayTag::AIEvent_SpellEffect_Transform_Started_OnOther)
